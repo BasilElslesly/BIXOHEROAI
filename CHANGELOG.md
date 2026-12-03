@@ -25,3 +25,10 @@
 - Before: TokenHarbor could appear in general chat after OpenRouter; active Ollama fallback names referenced models not installed on this machine.
 - After: general chat is Gemini 3.5 Flash Lite → OpenRouter free models → Gemma 4 E2B local. TokenHarbor is reserved for the OpenCode/coding chain. The unused/nonexistent local fallback names were cleared.
 - Verification: 27 model-routing and owner-chat ladder tests passed. OpenRouter free chat inference currently hits the account's free-model daily 429 limit; configuration is active but fallback service availability is rate-limited.
+
+## 2026-12-03 — Hermes delegated sub-agent
+
+- Added a bounded Hermes runtime bridge under BASILLIO for independent review, research, and architecture tasks.
+- Before: Hermes was vendored and its derived skills/capabilities were adopted, but BASILLIO could not invoke the standalone Hermes runtime.
+- After: BASILLIO can invoke Hermes CLI as a read-only child agent using Gemini 3.5 Flash Lite, its configured OpenRouter fallback, Hermes tools, and safe mode. BIXO remains the only code writer.
+- Verification: real Hermes repository inspection and a real delegated authentication review succeeded; 13 targeted bridge/BASILLIO tests passed.

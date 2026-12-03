@@ -78,12 +78,12 @@ def test_basillio_registers_nine_specialists_and_delegation(monkeypatch, tmp_pat
     control_plane.set_estop(False)
     agent = FakeAgent(); factory = FakeFactory()
     register_basillio_tools(agent, factory)
-    assert set(agent.tools) == {"delegate_to_specialist", "list_specialists"}
+    assert set(agent.tools) == {"delegate_to_specialist", "delegate_to_hermes", "list_specialists"}
     specialists = json.loads(agent.tools["list_specialists"]())
     # FINO ليس وكيلًا مستقلًا: سبعة وكلاء قابلون للتفويض فقط (2026-11-30).
-    assert len(specialists) == 7
+    assert len(specialists) == 8
     assert {item["agent"] for item in specialists} == {
-        "bixo", "niro", "vira", "sira", "diva", "wavica", "tiro",
+        "bixo", "niro", "vira", "sira", "diva", "wavica", "tiro", "hermes",
     }
     import asyncio
     result = json.loads(asyncio.run(agent.tools["delegate_to_specialist"]("vira", "review architecture", "independent review")))
@@ -150,3 +150,23 @@ def test_tool_history_has_one_aggregate_budget_per_run():
     assert len(first)==100
     assert "TRUNCATED" in second
     assert "BUDGET EXHAUSTED" in third
+
+
+def test_basillio_delegates_independent_review_to_hermes(monkeypatch, tmp_path):
+    from app import hermes_bridge
+    from app.basillio_runtime import begin_delegation_scope, end_delegation_scope
+    monkeypatch.setattr(control_plane, "STATE_PATH", tmp_path / "estop.json")
+    control_plane.set_estop(False)
+    async def fake_run(task, mode="review"):
+        return {"status": "completed", "agent": "hermes", "mode": mode, "provider": "gemini-3.5-flash-lite", "answer": "evidence report"}
+    monkeypatch.setattr(hermes_bridge, "run_hermes_task", fake_run)
+    agent = FakeAgent(); register_basillio_tools(agent, FakeFactory())
+    import asyncio
+    token = begin_delegation_scope()
+    try:
+        result = json.loads(asyncio.run(agent.tools["delegate_to_hermes"]("Review auth boundaries", "review")))
+        assert result["status"] == "completed"
+        assert result["agent"] == "hermes"
+        assert result["answer"] == "evidence report"
+    finally:
+        end_delegation_scope(token)

@@ -102,9 +102,26 @@ def register_basillio_tools(agent,factory) -> None:
         await _verification_pass(delegation_id, agent_id, domain, task, output, factory)
         return json.dumps({"status":"completed","agent":agent_id,"domain":domain,"reason":reason[:500],"provider":output.provider,"answer":output.answer[:16000],"requires_approval":output.requires_approval,"approval_reason":output.approval_reason},ensure_ascii=False)
     @agent.tool_plain
+    async def delegate_to_hermes(task: str, mode: Literal["review", "research", "architecture"] = "review") -> str:
+        """Delegate a bounded, read-only independent review/research task to the full Hermes runtime."""
+        from app.control_plane import get_estop_state
+        stop = get_estop_state()
+        if stop["enabled"]:
+            return json.dumps({"status": "stopped", "reason": stop["reason"]}, ensure_ascii=False)
+        if not task.strip() or len(task) > 8000:
+            return json.dumps({"status": "invalid_task"}, ensure_ascii=False)
+        from app.hermes_bridge import run_hermes_task
+        result = await run_hermes_task(task, mode=mode)
+        if result.get("status") == "completed":
+            records = _DELEGATIONS.get()
+            if records is not None:
+                records.append({"agent": "hermes", "domain": mode, "provider": result.get("provider", ""), "chars": len(result.get("answer", ""))})
+        return json.dumps(result, ensure_ascii=False)
+
+    @agent.tool_plain
     def list_specialists()->str:
         """List the specialist agents and their exclusive responsibilities."""
-        return json.dumps([{"agent":"bixo","domain":"coding","role":"the only implementation agent: software, technical automation, workflows, APIs, webhooks, MCP/connectors and end-to-end system integration; runs tests and attaches evidence"},{"agent":"vira","domain":"vira","role":"engineering and security authority: architecture, code/test review, auth, permissions, vulnerabilities; read-only, BIXO implements"},{"agent":"niro","domain":"niro","role":"growth and marketing: social accounts, campaigns, customer inbox, message/comment replies, marketing automation requirements and growth"},{"agent":"wavica","domain":"accounting","role":"financial and accounting authority; reviews FINO output and deterministic accounting rules"},{"agent":"sira","domain":"sira","role":"external and technical research: tools, open-source projects, APIs/MCP, documentation, licensing, compatibility, source verification and learning; hands implementation to BIXO"},{"agent":"diva","domain":"content_design","role":"image, video, audio and creative production"},{"agent":"tiro","domain":"trading","role":"markets and investment analysis; real orders remain approval-gated"}],ensure_ascii=False)
+        return json.dumps([{"agent":"bixo","domain":"coding","role":"the only implementation agent: software, technical automation, workflows, APIs, webhooks, MCP/connectors and end-to-end system integration; runs tests and attaches evidence"},{"agent":"vira","domain":"vira","role":"engineering and security authority: architecture, code/test review, auth, permissions, vulnerabilities; read-only, BIXO implements"},{"agent":"niro","domain":"niro","role":"growth and marketing: social accounts, campaigns, customer inbox, message/comment replies, marketing automation requirements and growth"},{"agent":"wavica","domain":"accounting","role":"financial and accounting authority; reviews FINO output and deterministic accounting rules"},{"agent":"sira","domain":"sira","role":"external and technical research: tools, open-source projects, APIs/MCP, documentation, licensing, compatibility, source verification and learning; hands implementation to BIXO"},{"agent":"diva","domain":"content_design","role":"image, video, audio and creative production"},{"agent":"tiro","domain":"trading","role":"markets and investment analysis; real orders remain approval-gated"},{"agent":"hermes","domain":"independent_review","role":"separate Hermes runtime under BASILLIO for read-only architecture review, code review and external research; BIXO remains the only implementation agent"}],ensure_ascii=False)
 
 
 async def _ledger_record(agent_id: str, domain: str, task: str, output, reason: str) -> str:

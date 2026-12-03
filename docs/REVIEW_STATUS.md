@@ -53,3 +53,11 @@ Excluded intentionally: .project personal/project memory, .bixo-backups, backups
 - Corrected the active local fallback list to empty because the previous names qwen3:8b and qwen3:1.7b were not installed. Gemma 4 E2B remains the configured local conversation model. Qwen3.5 9B remains installed but is not loaded in memory.
 - Targeted routing tests: 27 passed, 13 warnings.
 - Orchestrator restarted successfully; health endpoint returned status=ok, auth=enforced, Content Guard active.
+
+## Hermes sub-agent integration (2026-12-03)
+
+- Installed Hermes Agent into a dedicated Python 3.14 venv outside the source tree. Hermes Doctor reports no active security advisories; it flags SQLite 3.51.2 WAL-reset risk, missing optional Telegram/Discord packages, and no local Chromium. No Hermes messaging platform is configured to avoid competing with Otto bots.
+- Configured Gemini 3.5 Flash Lite as Hermes primary and OpenRouter as its fallback; the actual Gemini one-shot request succeeded. OpenRouter fallback is configured but currently rate-limited by the account's free-model daily cap.
+- Added BASILLIO's delegate_to_hermes tool as a read-only independent review/research/architecture sub-agent. It invokes Hermes CLI with file/terminal/web/skills/memory/session-search toolsets under safe mode, bounded time and output, and secret redaction. BIXO remains the only implementation agent.
+- Real Hermes CLI read-only repository inspection succeeded. A real BASILLIO bridge task completed an authentication review with evidence and unverified areas.
+- Hermes bridge and BASILLIO registration tests: 13 passed.
