@@ -1,0 +1,56 @@
+[project]
+name = "bixoheroai"
+version = "0.1.0"
+description = "Enterprise AI Operating System"
+readme = "README.md"
+requires-python = ">=3.14"
+license = {text = "MIT"}
+authors = [
+    {name = "BIXOHEROAI Team", email = "team@basil.ai"}
+]
+keywords = ["ai", "artificial-intelligence", "agent", "operating-system"]
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+
+[project.optional-dependencies]
+dev = []
+
+[project.urls]
+Homepage = "https://basil.ai"
+Repository = "https://github.com/basil-ai/basil"
+Issues = "https://github.com/basil-ai/basil/issues"
+
+[tool.black]
+target-version = ["py314"]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.mypy]
+python_version = "3.14"
+[tool.ruff.lint.per-file-ignores]
+# The morning report is a fault-tolerant digest: every optional source (weather,
+# RSS, local model, systemd probes, Telegram) degrades to a labelled section
+# instead of aborting the whole report, so blind handlers are intentional here.
+"apps/news-intelligence/morning_report.py" = ["BLE001"]
+
+# Blind handlers below are deliberate resilience boundaries: a provider outage,
+# a slow embedding model, or a failing specialist must degrade gracefully instead
+# of aborting the owner's turn or leaking transport details.
+"apps/assistant/telegram_bot.py" = ["BLE001"]
+"apps/news-intelligence/news_intelligence.py" = ["BLE001"]
+"core/agent-orchestrator/app/agents.py" = ["BLE001"]
+"core/agent-orchestrator/app/development_team.py" = ["BLE001"]
+"core/agent-orchestrator/app/graph.py" = ["BLE001"]
+"integrations/pos/mcp_server.py" = ["BLE001"]
+"core/agent-orchestrator/provider_smoke_test.py" = ["BLE001"]
+"apps/media-studio/render_slideshow.py" = ["BLE001"]
+"core/agent-orchestrator/google_smoke_test.py" = ["BLE001"]

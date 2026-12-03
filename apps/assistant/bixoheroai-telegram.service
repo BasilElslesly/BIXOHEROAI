@@ -1,0 +1,28 @@
+[Unit]
+Description=BIXOHEROAI private Telegram adapter
+
+[Service]
+Type=simple
+User=basil
+Group=basil
+WorkingDirectory=/home/basil/BIXOHEROAI/apps/assistant
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=%h/.config/bixoheroai/telegram.env
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python /home/basil/BIXOHEROAI/apps/assistant/telegram_bot.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/state/bixoheroai-telegram
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

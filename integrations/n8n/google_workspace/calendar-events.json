@@ -1,0 +1,85 @@
+{
+  "id": "80eeb67c-fdb0-4384-a0af-ab62c3423a2d",
+  "name": "BIXO — Google Calendar Events (Owner Read Only)",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bixo-calendar-events",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "e39347e8-3541-44f4-9914-3671a3965ae5",
+      "name": "Authenticated Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "95d620e9-bd62-41bf-8565-1ecd77695995",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0899f4f783e84ed7",
+          "name": "BIXO Internal Webhook Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "event",
+        "operation": "getAll",
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "basilelslesly@gmail.com"
+        },
+        "returnAll": false,
+        "limit": "={{ Math.min(100, Math.max(1, Number($json.body.limit || 25))) }}",
+        "timeMin": "={{ $json.body.timeMin || $now.toISO() }}",
+        "timeMax": "={{ $json.body.timeMax || $now.plus({ days: 7 }).toISO() }}",
+        "options": {}
+      },
+      "id": "8c46ead4-a87f-41d5-ab27-7b25a533bb99",
+      "name": "Calendar Events",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "3F8t57B8xWoLbqwo",
+          "name": "Google Calendar account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated Webhook": {
+      "main": [
+        [
+          {
+            "node": "Calendar Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveManualExecutions": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "1840d5cc-5100-4149-a387-08c987d28889",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

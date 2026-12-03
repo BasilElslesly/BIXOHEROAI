@@ -1,0 +1,16 @@
+[Unit]
+Description=BIXO backup Telegram adapter (TIRO trading + FINO accounting)
+After=network-online.target bixoheroai-agent-orchestrator.service
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=%h/.config/bixoheroai/tino-telegram.env
+EnvironmentFile=-%h/.config/bixoheroai/owner-api.env
+Environment=BIXO_TELEGRAM_PROFILE=tino
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python /home/basil/BIXOHEROAI/apps/assistant/tino_telegram_bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

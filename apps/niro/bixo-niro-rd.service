@@ -1,0 +1,26 @@
+[Unit]
+Description=NIRO continuous platform R&D cycle (review -> SIRA assist -> VIRA gate -> BASILLIO -> BIXO)
+After=network-online.target bixoheroai-agent-orchestrator.service
+Requires=bixoheroai-agent-orchestrator.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/basil/BIXOHEROAI
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/home/basil/BIXOHEROAI
+Environment=HTTPX_VERIFY_SSL=1
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python -m apps.niro.rd_cycle --interval-minutes 90
+Restart=on-failure
+RestartSec=60
+TimeoutStopSec=1500
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/basil/BIXOHEROAI/var
+
+[Install]
+WantedBy=default.target

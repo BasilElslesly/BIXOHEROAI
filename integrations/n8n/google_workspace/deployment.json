@@ -1,0 +1,9 @@
+{
+  "credential_id": "0899f4f783e84ed7",
+  "user_id": "d3b47386-4657-473a-9425-817240c5accb",
+  "project_id": "sjGd5wLNEqOZZCg5",
+  "workflows": {
+    "gmail_search": "7815f92e-0ab6-42e4-81d9-d287296dc32f",
+    "calendar_events": "80eeb67c-fdb0-4384-a0af-ab62c3423a2d"
+  }
+}

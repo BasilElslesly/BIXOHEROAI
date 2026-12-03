@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متصفح BIXO</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--line:#26334a;--muted:#9aa9c1;--text:#edf3ff;--accent:#62a5ff;--good:#46c38a;--bad:#ff7373;--warn:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:20px;margin:0}small,.muted{color:var(--muted)}a{color:var(--accent);text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:10px;background:var(--accent);color:#071326;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit}
+button:disabled{opacity:.5;cursor:wait}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+main{max-width:1500px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.toolbar{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.toolbar input{flex:1;min-width:180px;background:#0b1323;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;direction:ltr;text-align:left}
+#viewport{position:relative;background:#070b14;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:auto}
+#shot{display:block;max-width:100%;height:auto;cursor:crosshair}
+#empty{padding:32px;text-align:center;line-height:1.8;color:var(--muted)}
+#statusLine{display:flex;gap:12px;flex-wrap:wrap;padding:9px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);direction:ltr;text-align:left}
+aside{display:flex;flex-direction:column;gap:0}
+.controls{padding:14px;display:flex;flex-direction:column;gap:12px}
+.controls h2{font-size:14px;margin:4px 0 0}
+.controls p,.controls li{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.controls input[type=text]{width:100%;background:#0b1323;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row button{flex:1;min-width:70px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quick button{background:#1a2942;color:var(--text);border:1px solid var(--line);font-weight:600}
+.warn{color:var(--warn);border:1px solid #5a4622;background:#241d12;border-radius:10px;padding:9px;font-size:12px;line-height:1.7}
+#log{max-height:150px;overflow:auto;font-size:11px;line-height:1.6;background:#0b1323;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--muted);white-space:pre-wrap}
+#error{color:var(--bad);font-size:12px;min-height:18px;line-height:1.6}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}header{padding:10px}#shot{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>متصفح BIXO</h1><small>جلسة المالك الدائمة — سجّل الدخول هنا بنفسك، والجلسة تفضل محفوظة.</small></div>
+  <nav>
+    <a href="/">المحادثة</a><a href="/vault">الخزنة</a>
+    <button class="ghost" id="closeBtn" type="button">إغلاق المتصفح</button>
+  </nav>
+</header>
+<main>
+  <section class="panel">
+    <form class="toolbar" id="goForm">
+      <button class="ghost" id="backBtn" type="button" title="رجوع">→</button>
+      <button class="ghost" id="forwardBtn" type="button" title="تقدم">←</button>
+      <button class="ghost" id="reloadBtn" type="button" title="تحديث">↻</button>
+      <input id="urlBox" placeholder="https://example.com" autocomplete="off" spellcheck="false" dir="ltr">
+      <button type="submit">فتح</button>
+    </form>
+    <div id="viewport">
+      <div id="empty">المتصفح لم يُفتح بعد.<br>اكتب رابطًا فوق واضغط «فتح»، أو اختر خدمة من القائمة الجانبية.</div>
+      <img id="shot" alt="صفحة المتصفح" style="display:none">
+    </div>
+    <div id="statusLine"><span id="pageTitle">—</span><span id="pageUrl"></span><span id="busy"></span></div>
+  </section>
+  <aside class="panel">
+    <div class="controls">
+      <h2>تحكم بشري</h2>
+      <p>اضغط على الصورة في المكان المطلوب، ثم اكتب النص هنا وأرسله. حتى لو كان الحقل كلمة مرور اكتبها هنا؛ الوكيل لا يستلمها.</p>
+      <input id="textBox" type="text" placeholder="النص الذي سيتكتب في الحقل المحدد" autocomplete="off">
+      <div class="row">
+        <button id="sendText" type="button">إرسال النص</button>
+        <button class="ghost" id="enterBtn" type="button">Enter</button>
+        <button class="ghost" id="tabBtn" type="button">Tab</button>
+        <button class="ghost" id="escBtn" type="button">Esc</button>
+      </div>
+      <div class="row">
+        <button class="ghost" id="upBtn" type="button">↑ أعلى</button>
+        <button class="ghost" id="downBtn" type="button">↓ أسفل</button>
+        <button class="ghost" id="refreshBtn" type="button">تحديث الصورة</button>
+      </div>
+      <h2>ربط الحسابات</h2>
+      <p>افتح خدمة، سجّل الدخول يدويًا مرة واحدة. المتصفح يحفظ الجلسة في ملف المالك المشفّر بصلاحيات 700.</p>
+      <div class="quick">
+        <button data-url="https://accounts.google.com/" type="button">Google</button>
+        <button data-url="https://mail.google.com/" type="button">Gmail</button>
+        <button data-url="https://outlook.live.com/" type="button">Outlook</button>
+        <button data-url="https://www.notion.so/login" type="button">Notion</button>
+        <button data-url="https://linear.app/login" type="button">Linear</button>
+        <button data-url="https://github.com/login" type="button">GitHub</button>
+        <button data-url="https://slack.com/signin" type="button">Slack</button>
+        <button data-url="https://web.whatsapp.com/" type="button">WhatsApp</button>
+      </div>
+      <div class="warn">لا تضع كلمات مرور أو بطاقات في المحادثة. اكتبها هنا فقط. الشراء والتحويل والحذف يحتاج طلبًا صريحًا وتأكيدًا منك.</div>
+      <div id="error"></div>
+      <h2>سجل الإجراءات</h2>
+      <div id="log">لا إجراءات بعد.</div>
+    </div>
+  </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const shot=$("shot"), empty=$("empty"), logBox=$("log");
+let busy=false, lastWidth=0, lastHeight=0, timer=null;
+
+function log(line){const t=new Date().toLocaleTimeString("ar-EG");logBox.textContent=t+" — "+line+"\n"+logBox.textContent;}
+function setBusy(value,label=""){busy=value;$("busy").textContent=label;$("goForm").querySelector("button[type=submit]").disabled=value;["sendText","enterBtn","tabBtn","escBtn","upBtn","downBtn","refreshBtn"].forEach(id=>$(id).disabled=value);}
+function showError(message){$("error").textContent=message||"";}
+function headers(extra={}){return Object.assign({"Content-Type":"application/json","X-BIXO-Browser":"1"},extra);}
+async function req(path,options={}){
+  const response=await fetch(path,Object.assign({credentials:"same-origin"},options));
+  if(response.status===401){location.href="/";throw new Error("الجلسة انتهت.");}
+  const type=response.headers.get("content-type")||"";
+  const body=type.includes("application/json")?await response.json():await response.text();
+  if(!response.ok){throw new Error((body&&body.detail)||"تعذر تنفيذ الطلب.");}
+  return body;
+}
+function renderSnapshot(data){
+  if(!data)return;
+  $("pageTitle").textContent=data.title||"—";
+  $("pageUrl").textContent=data.url||"";
+  if(data.url)$("urlBox").value=data.url;
+  empty.style.display="none";shot.style.display="block";
+  lastWidth=0;lastHeight=0;
+  refreshShot();
+}
+async function refreshShot(){
+  try{
+    const image=await fetch("/api/browser/screenshot?t="+Date.now(),{credentials:"same-origin",cache:"no-store"});
+    if(!image.ok){return;}
+    const blob=await image.blob();
+    const url=URL.createObjectURL(blob);
+    const old=shot.dataset.objectUrl;
+    shot.onload=()=>{empty.style.display="none";shot.style.display="block";lastWidth=shot.naturalWidth;lastHeight=shot.naturalHeight;if(old)URL.revokeObjectURL(old);};
+    shot.dataset.objectUrl=url;shot.src=url;
+  }catch(e){/* status poll will report the real error */}
+}
+async function status(){
+  try{
+    const data=await req("/api/browser/status");
+    if(data.initialized){empty.style.display="none";shot.style.display="block";$("pageTitle").textContent=data.title||"—";$("pageUrl").textContent=data.url||"";if(data.url)$("urlBox").value=data.url;refreshShot();}
+    else{shot.style.display="none";empty.style.display="block";$("pageTitle").textContent="—";$("pageUrl").textContent="";}
+  }catch(e){showError(e.message);}
+}
+async function openUrl(url){
+  if(!url)return;setBusy(true,"جاري فتح الصفحة…");showError("");
+  try{const data=await req("/api/browser/open",{method:"POST",headers:headers(),body:JSON.stringify({url})});renderSnapshot(data);log("فتح: "+data.url);}
+  catch(e){showError(e.message);log("خطأ: "+e.message);}
+  finally{setBusy(false);}
+}
+async function action(payload){
+  if(busy)return;setBusy(true,"جاري التنفيذ…");showError("");
+  try{const data=await req("/api/browser/action",{method:"POST",headers:headers(),body:JSON.stringify(payload)});renderSnapshot(data);log(payload.action+(payload.key?" "+payload.key:""));}
+  catch(e){showError(e.message);log("خطأ: "+e.message);}
+  finally{setBusy(false);}
+}
+$("goForm").addEventListener("submit",e=>{e.preventDefault();openUrl($("urlBox").value.trim());});
+$("backBtn").onclick=()=>action({action:"back"});
+$("forwardBtn").onclick=()=>action({action:"forward"});
+$("reloadBtn").onclick=()=>action({action:"reload"});
+$("refreshBtn").onclick=refreshShot;
+$("sendText").onclick=()=>{const text=$("textBox").value;if(!text){showError("اكتب النص الأول.");return;}action({action:"type",text});};
+$("enterBtn").onclick=()=>action({action:"press",key:"Enter"});
+$("tabBtn").onclick=()=>action({action:"press",key:"Tab"});
+$("escBtn").onclick=()=>action({action:"press",key:"Escape"});
+$("upBtn").onclick=()=>action({action:"scroll",delta_y:-650});
+$("downBtn").onclick=()=>action({action:"scroll",delta_y:650});
+document.querySelectorAll(".quick button").forEach(button=>button.onclick=()=>openUrl(button.dataset.url));
+const requested=new URLSearchParams(location.search).get("url");
+if(requested){$("urlBox").value=requested;setTimeout(()=>openUrl(requested),150);}
+shot.addEventListener("click",event=>{
+  if(busy||!lastWidth||!lastHeight)return;
+  const rect=shot.getBoundingClientRect();
+  const x=Math.round((event.clientX-rect.left)*lastWidth/rect.width);
+  const y=Math.round((event.clientY-rect.top)*lastHeight/rect.height);
+  action({action:"click",x,y});
+});
+$("closeBtn").onclick=async()=>{
+  if(!confirm("إغلاق متصفح المالك؟ الجلسة المحفوظة لا تُمسح."))return;
+  try{await req("/api/browser/close",{method:"POST",headers:headers(),body:"{}"});shot.style.display="none";empty.style.display="block";log("أُغلق المتصفح.");}
+  catch(e){showError(e.message);}
+};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshShot();});
+status();timer=setInterval(()=>{if(!document.hidden&&!busy)refreshShot();},3000);
+</script>
+</body>
+</html>

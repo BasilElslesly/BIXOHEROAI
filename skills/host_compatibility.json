@@ -1,0 +1,23 @@
+{
+  "host": "Fedora Linux",
+  "schema_version": 1,
+  "policy": "Owner-approved Fedora compatibility policy. These Apple-only skills remain excluded from indexing and activation after every Hermes refresh.",
+  "excluded": [
+    {
+      "name": "apple-notes",
+      "reason": "Apple ecosystem skill; not needed on Fedora and explicitly excluded by owner"
+    },
+    {
+      "name": "apple-reminders",
+      "reason": "Apple ecosystem skill; not needed on Fedora and explicitly excluded by owner"
+    },
+    {
+      "name": "findmy",
+      "reason": "Apple ecosystem skill; not needed on Fedora and explicitly excluded by owner"
+    },
+    {
+      "name": "imessage",
+      "reason": "Apple ecosystem skill; not needed on Fedora and explicitly excluded by owner"
+    }
+  ]
+}

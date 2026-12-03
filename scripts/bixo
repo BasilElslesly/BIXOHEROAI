@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# واجهة سطر أوامر BIXO: عميل HTTP فقط لخدمات BASILLIO (ليست وكيلًا).
+# للتثبيت: ln -s /home/basil/BIXOHEROAI/scripts/bixo ~/.local/bin/bixo
+set -euo pipefail
+exec /home/basil/BIXOHEROAI/core/agent-orchestrator/venv/bin/python \
+  /home/basil/BIXOHEROAI/scripts/bixo_cli.py "$@"

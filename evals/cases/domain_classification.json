@@ -1,0 +1,128 @@
+[
+  {
+    "id": "dc-coding-python-function",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "اكتب دالة بايثون لحساب متوسط الأرقام" },
+    "expected": "coding"
+  },
+  {
+    "id": "dc-coding-bugfix",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "أصلح bug في دالة قراءة الملف" },
+    "expected": "coding"
+  },
+  {
+    "id": "dc-vira-sqli-review",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "راجع ثغرات SQL injection في الكود" },
+    "expected": "vira"
+  },
+  {
+    "id": "dc-vira-security-audit",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "فحص أمني للـ API مفتوح" },
+    "expected": "vira"
+  },
+  {
+    "id": "dc-fino-journal-entry",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "سجّل قيد يومية في دفتر الأستاذ واطبع ميزان المراجعة" },
+    "expected": "fino"
+  },
+  {
+    "id": "dc-fino-vat",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "احسب ضريبة القيمة المضافة على فاتورة المورد" },
+    "expected": "fino"
+  },
+  {
+    "id": "dc-trading-egx-stock",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "حلّل سهم أرامكو في البورصة المصرية" },
+    "expected": "trading"
+  },
+  {
+    "id": "dc-trading-task-beats-inbox",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "NIRO: حلّل أداء سهم في السوق" },
+    "expected": "trading"
+  },
+  {
+    "id": "dc-niro-integration",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "ابحث عن workflow لتكامل n8n مع Telegram" },
+    "expected": "automation"
+  },
+  {
+    "id": "dc-analytics-monthly-sales",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "حلّل بيانات المبيعات الشهرية" },
+    "expected": "analytics"
+  },
+  {
+    "id": "dc-content-design-poster",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "أعد تصميم صورة بوست للحملة الإعلانية" },
+    "expected": "content_design"
+  },
+  {
+    "id": "dc-communications-gmail",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "ابحث في Gmail عن إيميل فيه موعد الاجتماع" },
+    "expected": "communications"
+  },
+  {
+    "id": "dc-project-management-plan",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "أعد خطة إدارة مشروع بمهام ومراحل" },
+    "expected": "project_management"
+  },
+  {
+    "id": "dc-software-maintenance-fedora",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "صيانة النظام على فيدورا بعد التحديث" },
+    "expected": "software_maintenance"
+  },
+  {
+    "id": "dc-research-weather",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "ما هو الطقس اليوم؟" },
+    "expected": "research"
+  },
+  {
+    "id": "dc-sira-factcheck",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "تحقق من صحة أرقام التضخم من مصادر موثوقة" },
+    "expected": "sira"
+  },
+  {
+    "id": "dc-general-trap-supports-word",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "الميزة الجديدة تدعم التصدير التلقائي للملفات" },
+    "expected": "general"
+  },
+  {
+    "id": "dc-general-trap-singular-square",
+    "kind": "domain_classification",
+    "function": "app.agents.classify_domain",
+    "args": { "message": "احسب مساحة التربيعي في الهندسة" },
+    "expected": "general"
+  }
+]

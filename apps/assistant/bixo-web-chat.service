@@ -1,0 +1,30 @@
+[Unit]
+Description=BIXO Owner Web Chat (password-authenticated memory)
+After=network-online.target bixoheroai-agent-orchestrator.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/basil/BIXOHEROAI
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=BIXOHEROAI_WEB_ORCHESTRATOR_URL=http://127.0.0.1:8034
+EnvironmentFile=%h/.config/bixoheroai/web-chat.env
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python -m uvicorn web_chat:app --app-dir /home/basil/BIXOHEROAI/apps/assistant --host 0.0.0.0 --port 8035 --workers 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadOnlyPaths=/home/basil/BIXOHEROAI
+
+[Install]
+WantedBy=default.target

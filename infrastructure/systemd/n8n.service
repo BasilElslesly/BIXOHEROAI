@@ -1,0 +1,42 @@
+[Unit]
+Description=n8n Workflow Automation (2.47.7 stable)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=basil
+Group=basil
+WorkingDirectory=/home/basil/Applications/n8n-2.47.7-stable
+Environment=PATH=/home/basil/Applications/node-v24.18.0/bin:/usr/local/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+Environment=N8N_USER_FOLDER=/home/basil/Backups/n8n-v2-stable-migration-2026-11-16
+Environment=N8N_HOST=127.0.0.1
+Environment=N8N_LISTEN_ADDRESS=127.0.0.1
+Environment=N8N_PORT=5678
+Environment=N8N_PROTOCOL=http
+Environment=WEBHOOK_URL=http://127.0.0.1:5678/
+Environment=DB_SQLITE_POOL_SIZE=2
+Environment=N8N_RUNNERS_MODE=external
+Environment=N8N_RUNNERS_BROKER_PORT=5679
+Environment=N8N_RUNNERS_BROKER_LISTEN_ADDRESS=127.0.0.1
+Environment=N8N_RUNNERS_TASK_TIMEOUT=300
+Environment=N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+Environment=N8N_BLOCK_ENV_ACCESS_IN_NODE=true
+Environment=N8N_GIT_NODE_DISABLE_BARE_REPOS=true
+Environment=N8N_DIAGNOSTICS_ENABLED=false
+Environment=N8N_UNVERIFIED_PACKAGES_ENABLED=false
+Environment=N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES=268435456
+Environment=N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES=1000
+Environment=N8N_LOG_LEVEL=info
+EnvironmentFile=/home/basil/Private/Credentials/n8n-runners.env
+ExecStart=/home/basil/Applications/node-v24.18.0/bin/node /home/basil/Applications/n8n-2.47.7-stable/node_modules/n8n/bin/n8n start
+Restart=always
+RestartSec=5
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

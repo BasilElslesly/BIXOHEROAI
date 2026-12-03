@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-21",
+  "policy": "archive_first_no_automatic_deletion",
+  "sessions": {
+    "target_retention_days": 365,
+    "automatic_delete": false,
+    "archive_before_delete": true,
+    "owner_approval_required": true
+  },
+  "usage_ledger": {
+    "retention_days": 365,
+    "automatic_delete": false,
+    "owner_approval_required": true
+  },
+  "trajectory_records": {
+    "retention_days": 365,
+    "automatic_delete": false,
+    "owner_approval_required": true
+  },
+  "basil_memories": {
+    "retention": "indefinite_until_owner_request",
+    "automatic_delete": false
+  },
+  "langgraph_checkpoints": {
+    "retention": "indefinite_until_checkpoint_schema_audit",
+    "automatic_delete": false
+  },
+  "reason": "Do not delete checkpoint or memory records until lineage, foreign keys, and archive restore have been tested."
+}

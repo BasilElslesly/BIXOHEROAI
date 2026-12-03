@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقرير مكونات نظام BIXO Hero AI — 2026-12-01</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: var(--font-sans, system-ui); background: transparent; color: var(--foreground, #e6e6e6); margin: 0; padding: 0 4px; line-height: 1.65; }
+  h1 { font-size: 1.45rem; margin: 0.2em 0 0.2em; }
+  h2 { font-size: 1.15rem; margin: 1.4em 0 0.4em; border-bottom: 1px solid var(--border, #333); padding-bottom: 0.25em; }
+  h3 { font-size: 1rem; margin: 1em 0 0.3em; }
+  .meta { color: var(--muted-foreground, #999); font-size: 0.85rem; margin-bottom: 0.8em; }
+  table { width: 100%; border-collapse: collapse; margin: 0.5em 0 1em; font-size: 0.86rem; }
+  th, td { border: 1px solid var(--border, #333); padding: 6px 9px; text-align: right; vertical-align: top; }
+  th { background: var(--secondary, #1c1c1c); font-weight: 600; }
+  .ok { color: var(--success, #4ade80); font-weight: 700; }
+  .warn { color: var(--warning, #fbbf24); font-weight: 700; }
+  .bad { color: var(--destructive, #f87171); font-weight: 700; }
+  .off { color: var(--muted-foreground, #999); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0.6em 0 1em; }
+  .kpi { background: var(--card, #161616); border: 1px solid var(--border, #333); border-radius: var(--radius, 10px); padding: 10px 12px; }
+  .kpi b { display: block; font-size: 1.35rem; }
+  .kpi span { color: var(--muted-foreground, #999); font-size: 0.78rem; }
+  code { background: var(--code-background, #222); padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; }
+  ul { margin: 0.3em 0 0.8em; padding-right: 1.2em; }
+  .note { background: var(--card, #161616); border-inline-start: 3px solid var(--accent, #888); border-radius: var(--radius, 10px); padding: 10px 14px; margin: 0.7em 0; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+
+<h1>تقرير شامل بمكونات نظام BIXO Hero AI</h1>
+<div class="meta">جرد موضوعي وعملي — 2026-12-01 · كل الأرقام من فحوص فعلية لحظية (خدمات/قاعدة/اختبارات تشغيل حقيقي) · قراءة فقط</div>
+
+<div class="grid">
+  <div class="kpi"><b>9</b><span>وكلاء نشطون</span></div>
+  <div class="kpi"><b>79</b><span>مهمة في الكتالوج</span></div>
+  <div class="kpi"><b>5</b><span>خدمات systemd تعمل</span></div>
+  <div class="kpi"><b>1377</b><span>اختبارًا ناجحًا (تشغيل اليوم)</span></div>
+  <div class="kpi"><b>~54.7K</b><span>سطر Python (core+apps)</span></div>
+  <div class="kpi"><b>52</b><span>نقطة API للمنسق</span></div>
+  <div class="kpi"><b>40+</b><span>جدول PostgreSQL</span></div>
+  <div class="kpi"><b>193</b><span>مهارة في الكتالوج</span></div>
+</div>
+
+<h2>1) طبقة الوكلاء (سلطة وصلاحيات)</h2>
+<table>
+<tr><th>الوكيل</th><th>الدور المعتمد</th><th>مهام الكتالوج</th><th>الحالة</th></tr>
+<tr><td><b>BASILLIO</b></td><td>المشرف المركزي وتوزيع المهام (لا ينفذ كودًا)</td><td>5 — كلها متاح</td><td class="ok">نشط</td></tr>
+<tr><td><b>BIXO</b></td><td>المنفذ الوحيد لتغييرات الكود (فريق التطوير الداخلي)</td><td>8 — 7 متاح، 1 يحتاج موافقة</td><td class="ok">نشط</td></tr>
+<tr><td><b>VIRA</b></td><td>سلطة الهندسة والأمن (قراءة فقط؛ تنفيذ هجومي مقيّد بمعمل معزول)</td><td>9 — 8 متاح، 1 يحتاج موافقة</td><td class="ok">نشط</td></tr>
+<tr><td><b>NIRO</b></td><td>باحث/مدقق/تصميم تكامل — قراءة فقط بلا تنفيذ إنتاج</td><td>19 — كلها متاح</td><td class="ok">نشط</td></tr>
+<tr><td><b>SIRA</b></td><td>البحث الخارجي والتحقق وبناء المعرفة</td><td>8 — 7 متاح، 1 يحتاج موافقة</td><td class="ok">نشط</td></tr>
+<tr><td><b>DIVA</b></td><td>واجهة المستخدمين الثانويين + إنتاج المحتوى</td><td>7 — كلها متاح</td><td class="ok">نشط</td></tr>
+<tr><td><b>WAVICA</b></td><td>التسويق والمبيعات والتجارة الإلكترونية</td><td>7 — 5 متاح، 1 يحتاج موافقة، 1 غير مفعّل</td><td class="warn">جزئي</td></tr>
+<tr><td><b>FINO</b></td><td>نظام محاسبي تنفيذي تابع لـWAVICA (لا وكيل مستقل)</td><td>9 — 7 متاح، 2 يحتاج موافقة</td><td class="ok">نشط</td></tr>
+<tr><td><b>TIRO</b></td><td>تحليل أسواق + تداول ورقي محلي فقط</td><td>7 — 6 متاح، 1 غير مفعّل</td><td class="warn">جزئي</td></tr>
+</table>
+<div class="note">سجل الحاكمية: XIRA أُزيل ككيان (ADR-029) وحاكمية القدرات بيانات تحت BASILLIO (<code>capability_claims</code>) · التوجيه صريح بلا سقوط صامت (ADR-030) · دورة تغيير النظام الخماسية إلزامية (ADR-031).</div>
+
+<h2>2) طبقة التنفيذ والتشغيل (core/agent-orchestrator — 99 وحدة)</h2>
+<table>
+<tr><th>المكوّن</th><th>الوظيفة</th><th>الدليل العملي اللحظي</th></tr>
+<tr><td>BASILLIO Control Plane</td><td>استقبال طلب المالك → تفويض تسلسلي (قفل + سقف 5/دورة) → تركيب رد واحد</td><td>قيد سجل التفويضات: <b>7 تفويضات / 28 حدث انتقال</b></td></tr>
+<tr><td>فريق التطوير الداخلي <code>development_team</code></td><td>PM→SIRA→NIRO→VIRA→تنفيذ×3→مراجعة→إغلاق لمهام الكود</td><td>مُثبت حيًّا سابقًا (team-check ناجح) ومغطى اختبارًا</td></tr>
+<tr><td>سجل التفويضات الدائم</td><td>Postgres مصدر الحقيقة (PENDING→RUNNING→نهائي + أحداث كاملة) + استرجاع بعد restart</td><td class="ok">7 صفوف / 28 حدث / نقطة استرجاع مالك تعمل</td></tr>
+<tr><td>طبقة التحقق المستقل V2</td><td>مراجع مغاير + أدلة append-only (sha256) + FINO حتمي + عدّادات ثلاثة منفصلة + NEEDS_HUMAN</td><td>3 تحقق فعلي في الإنتاج (أحدها COMPLETED_VERIFIED حي) · <b>البوابة True</b></td></tr>
+<tr><td>TaskPlan + DAG</td><td>خطط مهام بتبعيات + claim ذري + lease recovery + قانون إغلاق</td><td>2 خطة / 3 مهام (تجريبية) · <b>البوابة False</b></td></tr>
+<tr><td>كشف الطلب المركب + الموثوقية (A/B)</td><td>تصنيف حتمي، مهلات مزود/deadline، إلغاء وإعادة اتصال</td><td>مختبر (17+ اختبار) · <b>البوابة False</b> — غير نشط حيًّا</td></tr>
+<tr><td>حارس المحتوى</td><td>تمويه أسرار + قصّ + سياج محتوى خارجي على كل مخرَج أداة</td><td class="ok">189/189 وكيلًا محميين (من /health)</td></tr>
+<tr><td>فصل صلاحيات العمليات</td><td>BIXO تحكم (بدء/إنهاء مقيّد بمالك) · NIRO مراقبة قراءة فقط + إخفاء أسرار</td><td>اختبارات الفصل ناجحة ضمن المجموعة</td></tr>
+<tr><td>حاكمية القدرات</td><td>سجل ادعاءات تحت BASILLIO — غير المسند لا يُنفّذ</td><td><code>/v1/capabilities/audit</code> يعمل (200 سابقًا)</td></tr>
+<tr><td>MCP (5 خوادم)</td><td>news · web_research · host_projects · desktop_commander · fino — اتصال خامل عند الطلب</td><td class="ok">كلها ready (من /health)</td></tr>
+</table>
+
+<h2>3) الخدمات العاملة (systemd --user)</h2>
+<table>
+<tr><th>الخدمة</th><th>المنفذ</th><th>الحالة اللحظية</th></tr>
+<tr><td>bixoheroai-agent-orchestrator</td><td>8034 (API) · 8035 (واجهة ويب عربية)</td><td class="ok">active — health: persistence=postgres · <b>auth=enforced</b> · content_guard 189/189</td></tr>
+<tr><td>bixoheroai-telegram (بوت BIXO للمالك)</td><td>خارجي (polling)</td><td class="ok">active (إقلاع 12-01 21:09)</td></tr>
+<tr><td>bixoheroai-diva-telegram (بوت DIVA للثانويين)</td><td>خارجي</td><td class="ok">active</td></tr>
+<tr><td>bixoheroai-fino (API محاسبي)</td><td>8001 + قاعدة docker <code>fino-postgres</code></td><td class="ok">active — health ok v1.0.0</td></tr>
+<tr><td>bixoheroai-n8n (أتمتة سير العمل)</td><td>5680</td><td class="ok">active (الرد 404 على / طبيعي لمحرر n8n)</td></tr>
+</table>
+<div class="note">ملاحظة موضوعية: الخدمة الرئيسية تعمل بكود إقلاع 2026-11-29 22:30 — أي **قبل** تغييرات المرحلتين 3 و4؛ الطبقات الجديدة لا تنشط حتى قرار restart منك.</div>
+
+<h2>4) طبقة البيانات (PostgreSQL)</h2>
+<table>
+<tr><th>المجموعة</th><th>الجداول</th><th>الحجم الفعلي</th></tr>
+<tr><td>الذاكرة المشتركة</td><td><code>bixo_memories / basil_memories</code></td><td>2103 + 2093 سجلًا — عزل المالك/الثانويين مطبق</td></tr>
+<tr><td>معرفة SIRA</td><td><code>sira_*</code> (13 جدولًا)</td><td><b>1343 مهارة منشورة</b> · 22 مهمة بحث · مراجعات ادعاءات</td></tr>
+<tr><td>التنفيذ الجديد</td><td><code>basillio_delegations(+events)</code> · <code>delegation_verifications/evidence/revisions/counters</code> · <code>basillio_plans/tasks/deps/events</code></td><td>7/28 · 3 · 2/3 — حديثة وحيّة</td></tr>
+<tr><td>الاستمرارية (LangGraph)</td><td><code>checkpoints*</code></td><td>6612 كتابة — استئناف المحادثات يعمل</td></tr>
+<tr><td>التشغيل</td><td>كانبان (267 بطاقة) · مجدولة (3 مهام) · استخدام (561) · حسابات/fetch · oauth tokens</td><td>كلها نشطة</td></tr>
+</table>
+<div class="note">قواعد خارجية معزولة: <code>fino_db</code> (docker منفصل) · <code>n8n_db</code> · قواعد اختبار مؤقتة (<code>bixo_planner_test / bixo_acr_test / …_test</code>) قابلة للحذف.</div>
+
+<h2>5) الأمن والصلاحيات</h2>
+<ul>
+<li><b>المصادقة:</b> <span class="ok">enforced</span> — واجهات المالك محمية (رفض فعلي: "Unauthorized owner client" عند تجربة بلا تصريح) + مسار OTP لصاحب القرار (عمل M0 جارٍ من وكيل المصادقة).</li>
+<li><b>حاكمية الأفعال المدمرة:</b> بروتوكول ADR-036 (elevation_token + عبارة تأكيد + لقطة استرجاع قبل التنفيذ). <span class="warn">ملاحظة: ملف <code>data/security/privileged_audit.jsonl</code> غير موجود — لم تُنفَّذ أفعال امتياز بعد أو السجل غير مثبت؛ يُوصى بتثبيته قبل أول فعل امتياز.</span></li>
+<li><b>E-Stop:</b> قاطع شامل يعمل (enabled=false حاليًا) — أفعال التفويض تتوقف فورًا عند تفعيله.</li>
+<li><b>العزل:</b> عمليات خارجية ممنوعة افتراضيًا بلا موافقة قابلة للتدقيق؛ DIVA محدودة الأدوات؛ TIRO ورقي فقط.</li>
+</ul>
+
+<h2>6) الجودة والاختبارات (إثبات اليوم)</h2>
+<ul>
+<li><b>1377 اختبارًا ناجحًا</b> في تشغيل كامل الآن (2:37د) — يشمل AC1–AC38 للمحرك، AC-V2 للتحقق، AC-R للتكامل، إصلاح السجل الدائم، فصل الصلاحيات، ودورة الخماسية.</li>
+<li><span class="warn">استثناءان معلومان:</span> <code>test_workspace_indexer.py</code> (يفقد openpyxl) و<code>test_trajectory_compression.py</code> (تداخل وكلاء متزامنين على القاعدة المشتركة) — خارج التشغيل الكامل بقرار سابق منك.</li>
+<li><span class="warn">خطر موثق:</span> أسماء قواعد اختبار ثابتة مشتركة بين الوكلاء — يُوصى بعزل جلسة لكل وكيل قبل الاعتماد على إثباتات الاختبار المتزامنة.</li>
+</ul>
+
+<h2>7) ما بُني ولم يُفعَّل بعد (بانتظار قرارك)</h2>
+<table>
+<tr><th>القدرة</th><th>الحالة الهندسية</th><th>البوابة</th><th>أثر التفعيل</th></tr>
+<tr><td>TaskPlan + DAG حيًّا</td><td class="ok">مكتمل ومختبر (41+ اختبارًا)</td><td class="off">False</td><td>خطط مهام متتبعة لطلباتك المركبة</td></tr>
+<tr><td>كشف الطلب المركب (A)</td><td class="ok">مكتمل</td><td class="off">False</td><td>تقسيم تلقائي محكم — البسيط لا يُقسَّم</td></tr>
+<tr><td>الموثوقية (B): مهلات/إلغاء/إعادة اتصال</td><td class="ok">مكتمل</td><td class="warn">True (يُنشط عند restart)</td><td>حماية من التعليق — بانتظار ربط اسم المزود (فجوة معروفة 120ث للمحلي)</td></tr>
+<tr><td>قانون إغلاق الخطط</td><td class="ok">مكتمل ومربوط</td><td class="off">False</td><td>لا إغلاق خطة بمهمة غير موثقة</td></tr>
+<tr><td>طبقة التحقق V2</td><td class="ok">مكتملة — تحقق حي ناجح في الإنتاج</td><td class="ok">True (تنشط عند restart)</td><td>+مراجع LLM لكل تفويض غير بسيط + NEEDS_HUMAN</td></tr>
+</table>
+
+<h2>8) المخاطر والفجوات المفتوحة (موضوعية)</h2>
+<ul>
+<li><span class="warn">كود غير مفعّل:</span> المرحلتان 3/4 في المستودع والخدمة تعمل بكود أقدم — قرار التفعيل بيدك (سيطبق أيضًا migrations محرك الخطط V1+V2 تلقائيًا عند الإقلاع).</li>
+<li><span class="warn">فجوة معروفة:</span> مهلة المزود عامة 120ث — المحلي يحتاج 300ث (إصلاح سطر واحد مقترح في تقرير التدقيق).</li>
+<li><span class="warn">فجوة معروفة:</span> إلغاء المهلة يوقف انتظار بايثون وطلبات الشبكة، **لا يقتل عمليات ابنة** أطلقتها أدوات التنفيذ — يلزم on-cancel cleanup أو قبول موثّق.</li>
+<li><span class="bad">سجل الامتيازات:</span> <code>privileged_audit.jsonl</code> غير موجود — يجب تثبيته قبل أول فعل امتياز (شرط ADR-036).</li>
+<li><span class="warn">ذاكرة اليوم/الحالة:</span> تحدّثها الوكلاء (آخرها 12-01) — تحديث أي تغيير جوهري لاحق ينتظر انتهاء عمل وكيل المصادقة (تنسيق جارٍ).</li>
+<li>Git: آخر commit 2026-11-22 — كل ما بُني بعدها (إصلاحات + مراحل 1–4) غير مرفوع بقرارك (لا commit/push).</li>
+</ul>
+
+<h2>9) الخلاصة التنفيذية</h2>
+<ul>
+<li>النظام <b>يشتغل فعلًا</b>: 5 خدمات حية، مصادقة مفروضة، 9 وكلاء بكتالوج صادق (79 مهمة)، ذاكرة مشتركة كبيرة، معرفة SIRA نشطة (1343 مهارة)، واختبار 1377 ناجحًا اليوم.</li>
+<li>حُلّت الفجوات الكبرى التي كشفها تقييم BASILLIO السابق: السجل الدائم (Q10)، التحقق المستقل (Q9) — مكتملة ومختبرة؛ والخطط (Q2/Q4) والموثوقية (Q7) — مبنية وبانتظار تفعيلك.</li>
+<li>المتبقي قبل التفعيل الكامل: قرار restart، إصلاح مهلة المزود، قرار سلوك الإلغاء مع العمليات الخارجية، وتثبيت سجل الامتيازات.</li>
+</ul>
+
+</body>
+</html>

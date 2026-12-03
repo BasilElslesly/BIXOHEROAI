@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قدرات BIXO</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--line:#26334a;--muted:#9aa9c1;--text:#edf3ff;--accent:#62a5ff;--good:#46c38a;--bad:#ff7373;--warn:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 10px}small,.muted{color:var(--muted)}a{color:var(--accent);text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:10px;background:var(--accent);color:#071326;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit}
+button:disabled{opacity:.5;cursor:wait}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+main{max-width:1200px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#0e1626;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px;margin-bottom:2px}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.pill{display:inline-block;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.ok{background:#123526;color:#7ee2b0}.bad{background:#3a1b20;color:#ff9a9a}.warn{background:#3a2c13;color:#ffd08a}.info{background:#152944;color:#9cc8ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#0e1626;display:flex;flex-direction:column;gap:7px}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center}.card h3{font-size:14px;margin:0}
+.card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.card ul{margin:0;padding-inline-start:18px;font-size:12px;color:#ffb0b0;line-height:1.7}
+.hint{font-size:12px;line-height:1.7;color:var(--warn)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}.quick button{background:#1a2942;color:var(--text);border:1px solid var(--line);font-weight:600}
+input[type=search]{flex:1;min-width:180px;background:#0b1323;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+#error{color:var(--bad);font-size:12px;min-height:18px;line-height:1.6}
+#note{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:800px){.summary{grid-template-columns:1fr 1fr}main{padding:10px}header{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>قدرات BIXO</h1><small>حالة التشغيل الفعلية: المكونات الإضافية، التكاملات، المتصفح، وربط الحسابات.</small></div>
+  <nav><a href="/">المحادثة</a><a href="/browser">المتصفح</a><a href="/vault">الخزنة</a></nav>
+</header>
+<main>
+  <div id="error"></div>
+  <section class="panel">
+    <div class="summary">
+      <div class="stat"><b id="statConnectors">—</b><span>تكاملات جاهزة</span></div>
+      <div class="stat"><b id="statNeed">—</b><span>تحتاج إعداد</span></div>
+      <div class="stat"><b id="statMcp">—</b><span>مكونات MCP</span></div>
+      <div class="stat"><b id="statBrowser">—</b><span>متصفح المالك</span></div>
+    </div>
+    <p id="note" style="margin:12px 0 0">لا تُعرض أي أسرار هنا. التكاملات التي تحتاج اعتمادًا خارجيًا تظهر بسبب واضح بدل ادعاء التفعيل.</p>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar"><h2 style="margin:0;flex:1">المتصفح الدائم وربط الحسابات</h2><button id="openBrowser" type="button">فتح المتصفح</button></div>
+    <p class="muted" id="browserLine">جارٍ الفحص…</p>
+    <p class="muted">سجّل الدخول بنفسك داخل المتصفح مرة واحدة. الجلسة تُحفظ في ملف المالك، والوكيل لا يكتب كلمات المرور ولا يراها.</p>
+    <div class="quick" id="accountLinks"></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <h2 style="margin:0;flex:1">التكاملات والقنوات</h2>
+      <button class="ghost" data-filter="all" type="button">الكل</button>
+      <button class="ghost" data-filter="configured" type="button">جاهز</button>
+      <button class="ghost" data-filter="needs" type="button">يحتاج إعداد</button>
+    </div>
+    <div class="grid" id="connectors"></div>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar"><h2 style="margin:0;flex:1">المكونات الإضافية MCP</h2><button id="probe" type="button">اختبار حي</button></div>
+    <p class="muted">الاختبار يشغّل مصافحة قراءة فقط لكل خادم ويعرض عدد الأدوات. لا ينفّذ أي أداة.</p>
+    <div class="grid" id="plugins"></div>
+    <p id="probeResult" class="muted"></p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const HEADERS={"X-BIXO-Capabilities":"1"};
+let data=null, filter="all";
+function statusLabel(status){
+  if(status==="configured")return ["جاهز","ok"];
+  if(status==="not_configured")return ["يحتاج إعداد","warn"];
+  return ["غير متاح","bad"];
+}
+function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+async function load(){
+  $("error").textContent="";
+  try{
+    const response=await fetch("/api/capabilities",{headers:HEADERS,credentials:"same-origin",cache:"no-store"});
+    if(response.status===401){location.href="/";return;}
+    const body=await response.json();
+    if(!response.ok)throw new Error(body.detail||"تعذر تحميل القدرات.");
+    data=body;render();
+  }catch(e){$("error").textContent=e.message||"تعذر تحميل القدرات.";}
+}
+function render(){
+  const connectors=data.connectors?.connectors||[];
+  const mcp=data.mcp||{}, servers=mcp.servers||[], browser=data.browser||{};
+  const ready=connectors.filter(c=>c.status==="configured").length;
+  $("statConnectors").textContent=ready;
+  $("statNeed").textContent=connectors.length-ready;
+  $("statMcp").textContent=(servers.filter(s=>s.status==="ready").length)+"/"+servers.length;
+  $("statBrowser").textContent=browser.initialized?"مفتوح":"جاهز";
+  $("browserLine").textContent=browser.initialized
+    ? "المتصفح مفتوح الآن: "+(browser.title||browser.url||"صفحة بدون عنوان")
+    : "المتصفح غير مفتوح حاليًا؛ فتحه يبدأ جلسة معزولة للمالك.";
+  const links=data.accounts?.login_surfaces||[];
+  const wrap=$("accountLinks");wrap.replaceChildren();
+  links.forEach(item=>{
+    const button=make("button","",item.name);button.type="button";
+    button.addEventListener("click",()=>{location.href="/browser?url="+encodeURIComponent(item.url);});
+    wrap.append(button);
+  });
+  renderConnectors(connectors);
+  renderPlugins(servers);
+}
+function renderConnectors(connectors){
+  const wrap=$("connectors");wrap.replaceChildren();
+  const shown=connectors.filter(c=>filter==="all"||(filter==="configured"&&c.status==="configured")||(filter==="needs"&&c.status!=="configured"));
+  if(!shown.length){wrap.append(make("p","muted","لا توجد نتائج في هذا التصنيف."));return;}
+  shown.forEach(item=>{
+    const card=make("div","card");
+    const top=make("div","top");top.append(make("h3","",item.name));
+    const [label,cls]=statusLabel(item.status);top.append(make("span","pill "+cls,label));card.append(top);
+    card.append(make("p","",item.purpose||""));
+    card.append(make("p","muted","الوكيل: "+(item.owner_agent||"—")+" · الصلاحية: "+(item.impact==="read_only"?"قراءة":"بموافقة")));
+    if(item.blockers?.length){
+      const ul=make("ul","");item.blockers.forEach(b=>ul.append(make("li","",b)));card.append(ul);
+    }
+    if(item.setup_hint)card.append(make("p","hint",item.setup_hint));
+    wrap.append(card);
+  });
+}
+function renderPlugins(servers){
+  const wrap=$("plugins");wrap.replaceChildren();
+  if(!servers.length){wrap.append(make("p","muted","لا توجد مكونات MCP مهيأة."));return;}
+  servers.forEach(server=>{
+    const card=make("div","card");
+    const top=make("div","top");top.append(make("h3","",server.name));
+    const ok=server.status==="ready";top.append(make("span","pill "+(ok?"ok":"warn"),ok?"مستعد":"يحتاج فحصًا"));card.append(top);
+    card.append(make("p","muted","الملف التنفيذي: "+(server.executable_ready?"موجود":"ناقص")+" · مجلد العمل: "+(server.cwd_ready?"موجود":"ناقص")));
+    card.append(make("p","muted","حالة الاتصال: "+(server.connection_state||"—")));
+    wrap.append(card);
+  });
+}
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+  filter=button.dataset.filter;if(data)renderConnectors(data.connectors?.connectors||[]);
+}));
+$("openBrowser").addEventListener("click",()=>{location.href="/browser";});
+$("probe").addEventListener("click",async()=>{
+  $("probe").disabled=true;$("probeResult").textContent="جارٍ الاختبار…";
+  try{
+    const response=await fetch("/api/capabilities/probe",{method:"POST",headers:HEADERS,credentials:"same-origin",body:"{}"});
+    const body=await response.json();
+    if(!response.ok)throw new Error(body.detail||"فشل الاختبار.");
+    const servers=body.servers||[];
+    $("probeResult").textContent=servers.map(s=>s.name+": "+(s.status==="healthy"?("أدوات "+(s.tools??0)):(s.error||s.status||"فشل"))).join(" · ");
+  }catch(e){$("probeResult").textContent=e.message||"فشل الاختبار.";}
+  finally{$("probe").disabled=false;}
+});
+load();
+</script>
+</body>
+</html>

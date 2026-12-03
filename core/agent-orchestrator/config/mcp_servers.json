@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "news": {
+      "command": "/home/basil/.local/share/bixoheroai/venv/bin/python",
+      "args": [
+        "mcp_server.py"
+      ],
+      "cwd": "/home/basil/BIXOHEROAI/apps/news-intelligence"
+    },
+    "web_research": {
+      "command": "/home/basil/.local/share/bixoheroai/venv/bin/python",
+      "args": [
+        "mcp_server.py"
+      ],
+      "cwd": "/home/basil/BIXOHEROAI/apps/web_research"
+    },
+    "host_projects": {
+      "command": "/home/basil/.local/share/bixo-tooling-venv/bin/python",
+      "args": [
+        "/home/basil/.local/share/bixo-project-env-mcp/server.py"
+      ],
+      "cwd": "/home/basil"
+    },
+    "desktop_commander": {
+      "command": "/home/basil/.local/share/desktop-commander/node_modules/.bin/desktop-commander",
+      "cwd": "/home/basil/BIXOHEROAI"
+    },
+    "fino": {
+      "command": "/home/basil/.local/share/bixoheroai/venv/bin/python",
+      "args": [
+        "/home/basil/BIXOHEROAI/apps/fino/mcp_server.py"
+      ],
+      "cwd": "/home/basil/BIXOHEROAI/apps/fino"
+    }
+  }
+}

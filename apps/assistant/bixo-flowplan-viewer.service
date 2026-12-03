@@ -1,0 +1,27 @@
+[Unit]
+Description=BIXO FlowPlan board viewer (read-only web mirror)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/basil/BIXOHEROAI/apps/assistant
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python -m uvicorn flowplan_viewer:app --app-dir /home/basil/BIXOHEROAI/apps/assistant --host 127.0.0.1 --port 3101 --workers 1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

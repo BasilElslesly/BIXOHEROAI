@@ -1,0 +1,27 @@
+[Unit]
+Description=BIXO self-learning knowledge ingestion run
+After=network-online.target bixoheroai-agent-orchestrator.service
+Wants=bixoheroai-agent-orchestrator.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/basil/BIXOHEROAI
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=%h/.config/bixoheroai/owner-api.env
+ExecStart=/home/basil/.local/share/bixoheroai/venv/bin/python /home/basil/BIXOHEROAI/apps/learning/self_learning.py --limit 3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/BIXOHEROAI/data/learning
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=default.target

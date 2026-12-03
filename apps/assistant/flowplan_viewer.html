@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowPlan | عرض لوحة الخطط</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--line:#26334a;--muted:#9aa9c1;--text:#edf3ff;--accent:#62a5ff;--research:#8ea8ff;--planning:#f0b454;--create:#5cc98f;--edit:#e08bd0;--test:#6fc3e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif;overflow-x:hidden}
+main{max-width:1000px;margin:auto;padding:20px;width:100%}
+h1{font-size:20px}small{color:var(--muted)}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.plan h2{font-size:16px;margin:0 0 4px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#0d1526;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);display:inline-block;margin-inline-start:6px}
+.t-research{color:var(--research);border-color:var(--research)}
+.t-planning{color:var(--planning);border-color:var(--planning)}
+.t-create{color:var(--create);border-color:var(--create)}
+.t-edit{color:var(--edit);border-color:var(--edit)}
+.t-test{color:var(--test);border-color:var(--test)}
+.deps{color:var(--muted);font-size:12px;margin-top:4px}
+.files{color:var(--muted);font-size:11px;margin-top:4px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.hint{background:#1b2438;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.7}
+.err{color:#ff7373}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة FlowPlan <small>— عرض قراءة فقط (127.0.0.1:3101)</small></h1>
+<div class="hint">دي نسخة عرض ويب من لوحة FlowPlan لأن تطبيق سطح المكتب عنده مشكلة عرض معروفة على Fedora 44.
+البيانات من نفس اللوحة مباشرة. للتفاعل الكامل (سحب، ملاحظات على البطاقات) استخدم تطبيق سطح المكتب عند توافره،
+أو اطلب من NIRO قراءة ملاحظاتك عبر أداة <code>get_flowplan_feedback</code> بعد إضافتها لأي قناة متاحة.</div>
+<div id="content">جارٍ التحميل...</div>
+</main>
+<script>
+async function load(){
+  const el=document.getElementById("content");
+  try{
+    const r=await fetch("/api/state"); const x=await r.json();
+    if(!r.ok) throw new Error(x.detail||"تعذر جلب الحالة");
+    const plans=x.plans||[];
+    if(!plans.length){el.textContent="لا توجد خطط على اللوحة بعد.";return}
+    el.textContent="";
+    for(const p of plans){
+      const d=document.createElement("section");d.className="plan";
+      const h=document.createElement("h2");h.textContent=(p.icon||"")+" "+p.title;d.append(h);
+      const s=document.createElement("small");s.textContent=p.description||"";d.append(s);
+      for(const c of (p.steps||[])){
+        const card=document.createElement("div");card.className="card";
+        const t=document.createElement("div");
+        const b=document.createElement("span");b.className="badge t-"+c.card_type;b.textContent=c.card_type;
+        t.append(b);t.append(document.createTextNode(" "+(c.title||"")));
+        card.append(t);
+        const de=document.createElement("div");de.textContent=c.description||"";card.append(de);
+        const deps=(c.dependencies||[]).map(x=>x==="root"?"جذر":x.slice(-4)).join("، ");
+        if(deps){const dv=document.createElement("div");dv.className="deps";dv.textContent="يعتمد على: "+deps;card.append(dv)}
+        if((c.files||[]).length){const f=document.createElement("div");f.className="files";f.textContent=c.files.join(" · ");card.append(f)}
+        d.append(card);
+      }
+      el.append(d);
+    }
+  }catch(e){el.innerHTML='<span class="err">'+e.message+'</span>'}
+}
+load(); setInterval(load,10000);
+</script>
+</body></html>

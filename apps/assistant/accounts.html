@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIXO | الحسابات والخدمات</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--line:#26334a;--muted:#9aa9c1;--text:#edf3ff;--accent:#62a5ff;--good:#46c38a;--bad:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:22px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 8px}p{color:var(--muted);line-height:1.7;margin:5px 0}
+a,button{font:inherit}a.nav,button{border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--accent);background:transparent;text-decoration:none;cursor:pointer}
+button.primary{background:var(--accent);color:#071326;border:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.provider{font-size:18px;font-weight:750}
+.state{font-size:12px;padding:4px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.connected{color:var(--good);border-color:var(--good)}.off{color:var(--muted)}.soon{color:#ffbf69;border-color:#8d6b39}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.small{font-size:12px}
+section{margin:22px 0}.notice{border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);line-height:1.8;margin:16px 0}
+.service{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+#message{font-size:13px;color:var(--muted);margin-top:12px;white-space:pre-wrap}
+@media(max-width:600px){main{padding:13px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>الحسابات والخدمات</h1><p>مركز موحد لربط حساباتك الخارجية وإدارة صلاحيات BIXO.</p></div><a class="nav" href="/">العودة إلى BIXO</a></header>
+<div class="notice">كل حساب بيتربط من خلال التفويض الرسمي للمنصة نفسها. تسجيل الدخول ببريد Google لا يمنح BIXO تلقائيًا صلاحية على حسابات المواقع الأخرى. لن نعرض أي خدمة على أنها متصلة إلا بعد نجاح التفويض واختبار الوصول.</div>
+<section><h2>خدمات Google</h2><div class="card">
+<div class="top"><div class="provider">Google Workspace</div><span id="googleState" class="state off">جارٍ الفحص</span></div>
+<p>الحساب المرتبط وخدمات البريد والتقويم والملفات والإنتاجية.</p>
+<div id="googleServices">
+<div class="service"><span>Gmail</span><b>جارٍ الفحص</b></div><div class="service"><span>Calendar</span><b>جارٍ الفحص</b></div><div class="service"><span>Drive</span><b>جارٍ الفحص</b></div><div class="service"><span>Sheets / Docs / Slides / Contacts / Tasks</span><b>حسب التفويض</b></div>
+</div>
+<div class="actions">
+<button class="primary" data-google="gmail">ربط / إعادة تفويض Gmail</button>
+<button data-google="calendar">ربط التقويم</button><button data-google="drive">ربط Drive</button>
+<button data-google="sheets">ربط Sheets</button><button data-google="docs">ربط Docs</button><button data-google="slides">ربط Slides</button><button data-google="contacts">ربط Contacts</button><button data-google="tasks">ربط Tasks</button>
+<button id="refresh">تحديث الحالة</button>
+</div></div></section>
+<section><h2>حسابات المطورين</h2><div class="grid">
+<article class="card"><div class="top"><span class="provider">GitHub</span><span class="state connected">متصل — BIXO</span></div><p>تم التحقق من توكن GitHub فعليًا. BIXO يستطيع الوصول لمستودعات BasilElslesly بصلاحيات Pull / Push / Admin المتاحة للتوكن. أدوات إدارة المستودعات مسجلة لوكيل BIXO، وليست NIRO.</p><div class="actions"><a class="nav" href="https://github.com/BasilElslesly" target="_blank" rel="noopener noreferrer">فتح حساب GitHub</a></div></article>
+</div></section>
+<section><h2>منصات التواصل الاجتماعي</h2><div class="grid">
+<article class="card"><div class="top"><span class="provider">Facebook / Meta</span><span class="state soon">غير مربوط</span></div><p>الصفحات، النشر، التعليقات والرسائل وفق نوع الحساب وموافقات Meta.</p><div class="actions"><button disabled>إعداد Meta OAuth قيد التنفيذ</button></div></article>
+<article class="card"><div class="top"><span class="provider">Instagram</span><span class="state soon">غير مربوط</span></div><p>الحسابات الاحترافية والنشر وإدارة التفاعل وفق واجهات Meta المتاحة.</p><div class="actions"><button disabled>يعتمد على ربط Meta</button></div></article>
+<article class="card"><div class="top"><span class="provider">X</span><span class="state soon">غير مربوط</span></div><p>النشر والقراءة وإدارة الحساب وفق مستوى الوصول المتاح في X API.</p><div class="actions"><button disabled>إعداد OAuth قيد التنفيذ</button></div></article>
+<article class="card"><div class="top"><span class="provider">LinkedIn</span><span class="state soon">غير مربوط</span></div><p>الملف والصفحات والنشر وفق منتجات وصلاحيات LinkedIn المعتمدة.</p><div class="actions"><button disabled>إعداد OAuth قيد التنفيذ</button></div></article>
+</div></section>
+<div id="message" role="status">جاري تحميل حالة الاتصالات...</div>
+</main>
+<script>
+async function api(path){const r=await fetch(path,{credentials:"same-origin"});if(r.status===401)throw Error("انتهت جلسة المالك. ارجع لواجهة BIXO وافتح الجلسة.");return r}
+function serviceRow(name,email){return '<div class="service"><span>'+name+'</span><b class="'+(email?'connected':'off')+'">'+(email?'متصل — '+email:'غير متصل')+'</b></div>'}
+async function refresh(){
+ const msg=document.getElementById('message');msg.textContent='جارٍ فحص الاتصالات...';
+ try{
+  const r=await api('/api/integrations/google/status');const x=await r.json();if(!r.ok)throw Error(x.detail||'فشل فحص Google');
+  const items=Array.isArray(x.connected)?x.connected:[];const by={};for(const i of items)by[i.service]=i.email||'متصل';
+  document.getElementById('googleState').textContent=items.length?'متصل جزئيًا':'غير متصل';document.getElementById('googleState').className='state '+(items.length?'connected':'off');
+  document.getElementById('googleServices').innerHTML=serviceRow('Gmail',by.gmail)+serviceRow('Google Calendar',by.calendar)+serviceRow('Google Drive',by.drive)+serviceRow('Google Sheets',by.sheets)+serviceRow('Google Docs',by.docs)+serviceRow('Google Slides',by.slides)+serviceRow('Google Contacts',by.contacts)+serviceRow('Google Tasks',by.tasks);
+  msg.textContent='تم تحديث حالة Google. الخدمات الظاهرة كمتصلة مسجلة في BIXO؛ باقي المنصات لم يتم ربطها بعد.';
+ }catch(e){msg.textContent='تعذر تحميل الحالة: '+e.message}
+}
+document.querySelectorAll('[data-google]').forEach(b=>b.addEventListener('click',()=>{location.href='/api/integrations/google/start/'+b.dataset.google}));
+document.getElementById('refresh').addEventListener('click',refresh);
+refresh();
+</script></body></html>

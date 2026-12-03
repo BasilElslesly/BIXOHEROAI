@@ -1,0 +1,31 @@
+{
+  "jobs": [
+    {
+      "id": "daily_market_report",
+      "name": "التقرير اليومي",
+      "prompt": "أعدّ التقرير اليومي: أهم ما يستحق انتباه باسل اليوم، مع ذكر المصدر والتاريخ لكل معلومة.",
+      "schedule": "0 7 * * *",
+      "timezone": "Africa/Cairo",
+      "agent_id": "sira",
+      "enabled": false
+    },
+    {
+      "id": "weekly_code_audit",
+      "name": "تدقيق أسبوعي للكود",
+      "prompt": "راجع تغييرات الأسبوع في مستودع BIXO واذكر المخاطر ومشاكل الأمان وما يحتاج إصلاحًا.",
+      "schedule": "0 10 * * 0",
+      "timezone": "Africa/Cairo",
+      "agent_id": "vira",
+      "enabled": false
+    },
+    {
+      "id": "backup_health_check",
+      "name": "فحص النسخ الاحتياطي",
+      "prompt": "تحقق من سلامة النسخ الاحتياطي الأخيرة وسجّل النتيجة وما يجب إصلاحه.",
+      "schedule": "interval:720",
+      "timezone": "Africa/Cairo",
+      "agent_id": "basillio",
+      "enabled": false
+    }
+  ]
+}

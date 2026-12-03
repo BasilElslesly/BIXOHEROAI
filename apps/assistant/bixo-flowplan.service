@@ -1,0 +1,23 @@
+[Unit]
+Description=FlowPlan visual plan board for BIXO agents (MCP at 127.0.0.1:3100)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/basil/Applications/flowplan/FlowPlan.AppImage
+Environment=DISPLAY=:0
+Environment=WAYLAND_DISPLAY=wayland-1
+Environment=XDG_RUNTIME_DIR=/run/user/%U
+# WebKit webview renders a blank window on some Fedora/Wayland GPU stacks.
+# These two flags force software-safe rendering (verified fix 2026-11-20).
+Environment=WEBKIT_DISABLE_COMPOSITING_MODE=1
+Environment=WEBKIT_DISABLE_DMABUF_RENDERER=1
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=false
+PrivateTmp=false
+
+[Install]
+WantedBy=graphical-session.target

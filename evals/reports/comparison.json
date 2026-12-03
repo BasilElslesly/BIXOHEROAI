@@ -1,0 +1,11 @@
+{
+  "baseline_at": "2026-11-21T16:11:43.090467+00:00",
+  "current_at": "2026-11-21T16:11:47.474961+00:00",
+  "baseline_pass_rate": 100.0,
+  "current_pass_rate": 100.0,
+  "delta_pass_rate": 0.0,
+  "regressions": [],
+  "fixed": [],
+  "new_cases": [],
+  "missing_cases": []
+}

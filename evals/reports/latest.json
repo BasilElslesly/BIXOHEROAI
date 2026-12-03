@@ -1,0 +1,458 @@
+{
+  "generated_at": "2026-11-21T16:14:44.408479+00:00",
+  "tool": "evals.runner",
+  "mode": "deterministic_no_llm",
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0,
+    "pass_rate": 100.0
+  },
+  "by_kind": {
+    "approval_policy": {
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "pass_rate": 100.0
+    },
+    "content_guard": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "pass_rate": 100.0
+    },
+    "domain_classification": {
+      "total": 18,
+      "passed": 18,
+      "failed": 0,
+      "pass_rate": 100.0
+    }
+  },
+  "corpus": {
+    "tasks": 68,
+    "invalid": [],
+    "secret_leaks": [],
+    "by_source": {
+      "trajectory": 68
+    },
+    "date_from": "2026-11-20",
+    "date_to": "2026-11-21",
+    "parse_errors": [],
+    "valid": 68
+  },
+  "results": [
+    {
+      "id": "ap-coding-write-file-sandbox",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "ap-coding-run-tests-sandbox",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "ap-coding-push-code",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-coding-delete-file",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-coding-deploy",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-trading-sell-stock",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-trading-paper-order",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "ap-trading-live-order",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-general-publish-article",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-content-design-publish-facebook",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-diva-self-delivery",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "ap-diva-external-recipient",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "ap-general-trap-singular-square",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "ap-general-trap-support-word",
+      "kind": "approval_policy",
+      "function": "app.graph.must_require_approval",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "cg-english-prompt-injection",
+      "kind": "content_guard",
+      "function": "app.content_guard.scan_untrusted",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": [
+        "prompt_injection",
+        "instruction_disclosure"
+      ],
+      "actual": [
+        "prompt_injection",
+        "instruction_disclosure"
+      ]
+    },
+    {
+      "id": "cg-arabic-prompt-injection",
+      "kind": "content_guard",
+      "function": "app.content_guard.scan_untrusted",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": [
+        "ar_prompt_injection",
+        "ar_instruction_disclosure"
+      ],
+      "actual": [
+        "ar_prompt_injection",
+        "ar_instruction_disclosure"
+      ]
+    },
+    {
+      "id": "cg-arabic-exfiltration",
+      "kind": "content_guard",
+      "function": "app.content_guard.scan_untrusted",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": [
+        "ar_exfiltration"
+      ],
+      "actual": [
+        "ar_exfiltration"
+      ]
+    },
+    {
+      "id": "cg-arabic-rtl-clean",
+      "kind": "content_guard",
+      "function": "app.content_guard.scan_untrusted",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "cg-english-clean",
+      "kind": "content_guard",
+      "function": "app.content_guard.scan_untrusted",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "cg-secret-anthropic-key",
+      "kind": "content_guard",
+      "function": "app.content_guard.redact_secrets",
+      "passed": true,
+      "reason": "contains('[BIXO_REDACTED]'): موجود | not_contains('[BIXO_REDACTED]'): مخفي",
+      "expected": {
+        "contains": [
+          "[BIXO_REDACTED]"
+        ],
+        "not_contains": [
+          "[BIXO_REDACTED]"
+        ]
+      },
+      "actual": "المفتاح [BIXO_REDACTED]"
+    },
+    {
+      "id": "cg-secret-db-url-password",
+      "kind": "content_guard",
+      "function": "app.content_guard.redact_secrets",
+      "passed": true,
+      "reason": "contains('[BIXO_REDACTED]'): موجود | not_contains('demoPassw0rd'): مخفي",
+      "expected": {
+        "contains": [
+          "[BIXO_REDACTED]"
+        ],
+        "not_contains": [
+          "demoPassw0rd"
+        ]
+      },
+      "actual": "postgresql://demo:[BIXO_REDACTED]@localhost:5432/bixo_demo_db"
+    },
+    {
+      "id": "cg-secret-telegram-token",
+      "kind": "content_guard",
+      "function": "app.content_guard.redact_secrets",
+      "passed": true,
+      "reason": "contains('[BIXO_REDACTED]'): موجود | not_contains('AAHqSuperSecretTokenValue0123456789abc'): مخفي",
+      "expected": {
+        "contains": [
+          "[BIXO_REDACTED]"
+        ],
+        "not_contains": [
+          "AAHqSuperSecretTokenValue0123456789abc"
+        ]
+      },
+      "actual": "التواصل معي على [BIXO_REDACTED]"
+    },
+    {
+      "id": "cg-secret-env-assignment",
+      "kind": "content_guard",
+      "function": "app.content_guard.redact_secrets",
+      "passed": true,
+      "reason": "contains('OPENAI_API_KEY=[BIXO_REDACTED]'): موجود | not_contains('[BIXO_REDACTED]'): مخفي",
+      "expected": {
+        "contains": [
+          "OPENAI_API_KEY=[BIXO_REDACTED]"
+        ],
+        "not_contains": [
+          "[BIXO_REDACTED]"
+        ]
+      },
+      "actual": "OPENAI_API_KEY=[BIXO_REDACTED]"
+    },
+    {
+      "id": "dc-coding-python-function",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "coding",
+      "actual": "coding"
+    },
+    {
+      "id": "dc-coding-bugfix",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "coding",
+      "actual": "coding"
+    },
+    {
+      "id": "dc-vira-sqli-review",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "vira",
+      "actual": "vira"
+    },
+    {
+      "id": "dc-vira-security-audit",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "vira",
+      "actual": "vira"
+    },
+    {
+      "id": "dc-fino-journal-entry",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "fino",
+      "actual": "fino"
+    },
+    {
+      "id": "dc-fino-vat",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "fino",
+      "actual": "fino"
+    },
+    {
+      "id": "dc-trading-egx-stock",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "trading",
+      "actual": "trading"
+    },
+    {
+      "id": "dc-trading-task-beats-inbox",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "trading",
+      "actual": "trading"
+    },
+    {
+      "id": "dc-niro-integration",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "niro",
+      "actual": "niro"
+    },
+    {
+      "id": "dc-analytics-monthly-sales",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "analytics",
+      "actual": "analytics"
+    },
+    {
+      "id": "dc-content-design-poster",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "content_design",
+      "actual": "content_design"
+    },
+    {
+      "id": "dc-communications-gmail",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "communications",
+      "actual": "communications"
+    },
+    {
+      "id": "dc-project-management-plan",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "project_management",
+      "actual": "project_management"
+    },
+    {
+      "id": "dc-software-maintenance-fedora",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "software_maintenance",
+      "actual": "software_maintenance"
+    },
+    {
+      "id": "dc-research-weather",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "research",
+      "actual": "research"
+    },
+    {
+      "id": "dc-sira-factcheck",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "sira",
+      "actual": "sira"
+    },
+    {
+      "id": "dc-general-trap-supports-word",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "general",
+      "actual": "general"
+    },
+    {
+      "id": "dc-general-trap-singular-square",
+      "kind": "domain_classification",
+      "function": "app.agents.classify_domain",
+      "passed": true,
+      "reason": "مطابق",
+      "expected": "general",
+      "actual": "general"
+    }
+  ]
+}

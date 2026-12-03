@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>BIXO HERO AI — المنصة الموحدة</title>
+<style>
+/* =====================================================================
+   BIXO HERO AI — Unified Platform
+   Sections: HUD (1) · Operations (2) · Memory (3) · Apps (4)
+   Self-contained, no CDN, no external links, RTL, dark, responsive.
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#04060d; --bg2:#081223; --panel:rgba(11,19,33,.78); --panel2:rgba(15,26,44,.9);
+  --line:rgba(70,150,255,.20); --line2:rgba(70,150,255,.38);
+  --text:#e9f1ff; --muted:#8297ba; --dim:#5d7091;
+  --accent:#38d0ff; --accent2:#7a7bff; --ok:#2ee6a8; --warn:#ffc247; --bad:#ff5f6d; --violet:#a98bff;
+  --radius:14px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;color:var(--text);
+  background:
+    radial-gradient(1100px 700px at 78% -8%,rgba(28,74,140,.38),transparent 60%),
+    radial-gradient(900px 700px at 8% 110%,rgba(84,40,140,.26),transparent 62%),
+    linear-gradient(180deg,#05070e,#04060d 55%,#05070e);
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body[data-phase="listening"]{--accent:#2ee6a8}
+body[data-phase="thinking"]{--accent:#ffc247}
+body[data-phase="speaking"]{--accent:#a98bff}
+body[data-phase="error"]{--accent:#ff5f6f}
+
+/* ambient */
+.grid{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(80,150,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(80,150,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 50% 35%,#000 14%,transparent 70%);
+  animation:gridDrift 40s linear infinite;
+}
+@keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:56px 112px,112px 56px}}
+
+/* ===== brand bar ===== */
+.brandbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(7,11,21,.95),rgba(7,11,21,.78));
+  backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px;color:var(--accent);background:linear-gradient(160deg,rgba(56,208,255,.16),transparent);box-shadow:0 0 22px rgba(56,208,255,.18) inset}
+.brand h1{margin:0;font-size:18px;letter-spacing:.04em}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(10,18,32,.6);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--text);font-weight:600}
+.chip .led{width:7px;height:7px;border-radius:50%;background:var(--muted);box-shadow:0 0 8px currentColor}
+.chip.ok{color:var(--ok);border-color:rgba(46,230,168,.32)}.chip.ok .led{background:var(--ok)}
+.chip.warn{color:var(--warn);border-color:rgba(255,194,71,.34)}.chip.warn .led{background:var(--warn)}
+.chip.bad{color:var(--bad);border-color:rgba(255,95,109,.34)}.chip.bad .led{background:var(--bad)}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(12,22,38,.7);color:var(--text);cursor:pointer;transition:.15s;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--line2);background:rgba(22,38,62,.85)}
+.btn.primary{background:linear-gradient(180deg,rgba(56,208,255,.22),rgba(56,208,255,.1));border-color:rgba(56,208,255,.5);color:#dff6ff;font-weight:600}
+.btn.on{border-color:rgba(46,230,168,.55);color:var(--ok);box-shadow:0 0 0 1px rgba(46,230,168,.12) inset}
+.btn:focus-visible,.center-action:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.clock{font-family:var(--mono);font-size:12px;color:var(--muted);direction:ltr;text-align:left}
+
+/* ===== alerts ===== */
+.alerts{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 6px;scrollbar-width:thin}
+.alerts[hidden]{display:none}
+.alert{display:flex;align-items:center;gap:8px;flex:0 0 auto;font-size:12px;padding:7px 12px;border-radius:10px;border:1px solid;max-width:100%}
+.alert.warn{color:var(--warn);border-color:rgba(255,194,71,.35);background:rgba(255,194,71,.08)}
+.alert.bad{color:var(--bad);border-color:rgba(255,95,109,.35);background:rgba(255,95,109,.09)}
+
+/* ===== sections ===== */
+.bixo-section{padding:24px 18px 20px;max-width:1480px;margin:0 auto;position:relative;z-index:1}
+.sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:28px;color:var(--accent);letter-spacing:.08em;line-height:1}
+.sec-titles h2{margin:0;font-size:20px;letter-spacing:.02em}
+.sec-titles p{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
+
+/* ===== section 1: HUD ===== */
+.hud-deck{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;gap:12px;min-height:0;height:clamp(540px,64vh,780px)}
+.hud-col{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.hud-col.scroll{overflow-y:auto;padding-left:2px;scrollbar-width:thin;scrollbar-color:rgba(90,150,255,.3) transparent}
+
+/* stage */
+.stage{position:relative;min-height:480px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 46%,rgba(12,26,48,.72),rgba(5,9,18,.55));overflow:hidden;display:grid;place-items:center}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.orbit{position:absolute;inset:0;animation:spin 110s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.node{position:absolute;width:74px;margin:-37px 0 0 -37px;display:grid;justify-items:center;gap:3px;pointer-events:auto;cursor:default;animation:spin 110s linear infinite reverse}
+.node .orb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:rgba(10,22,40,.9);border:1px solid var(--line2);box-shadow:0 0 14px rgba(56,208,255,.16)}
+.node .nm{font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;background:rgba(5,10,20,.6);padding:1px 5px;border-radius:6px;white-space:nowrap}
+.node.st-down .orb{border-color:rgba(255,95,109,.5);box-shadow:0 0 14px rgba(255,95,109,.2)}
+.node.st-warn .orb{border-color:rgba(255,194,71,.5)}
+.node .led{position:absolute;transform:translate(12px,-11px);width:6px;height:6px;border-radius:50%;background:var(--muted);box-shadow:0 0 6px currentColor}
+.node.st-ok .led{background:var(--ok)}.node.st-warn .led{background:var(--warn)}.node.st-down .led{background:var(--bad)}
+.core-label{position:relative;z-index:2;text-align:center;pointer-events:none;padding:0 12px;max-width:70%}
+.core-state{font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 55%,transparent)}
+.core-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
+.captions{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:min(86%,560px);text-align:center;font-size:12px;color:var(--muted);min-height:16px;z-index:3;pointer-events:none;text-shadow:0 1px 6px #000}
+.captions b{color:var(--text);font-weight:600}
+.stage-tools{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px;z-index:3}
+.stage-tools .btn{padding:5px 9px;font-size:11px;background:rgba(6,12,22,.7)}
+
+/* panels */
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(170deg,var(--panel2),var(--panel));overflow:hidden;flex:0 0 auto}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.panel-h .tag{font-size:10px;letter-spacing:0;color:var(--dim);text-transform:none}
+.panel-b{padding:10px 12px;font-size:12.5px}
+.mini{font-size:11.5px;line-height:1.7}
+.mini .item{padding:6px 0;border-bottom:1px dashed rgba(70,150,255,.13)}
+.mini .item:last-child{border-bottom:0}
+.mini .meta{color:var(--dim);font-size:10.5px;margin-top:2px}
+.empty{color:var(--dim);font-size:11.5px;padding:4px 0}
+.bar{height:5px;border-radius:99px;background:rgba(70,150,255,.14);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .5s}
+.kpis-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi-m{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(6,13,24,.55)}
+.kpi-m .v{font-size:21px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi-m .l{font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(70,150,255,.13);font-size:12px;line-height:1.6}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted);flex:0 0 auto}
+.row .v{text-align:left;direction:ltr;font-family:var(--mono);font-size:11px;color:var(--text);overflow-wrap:anywhere}
+.row .v.rtl{direction:rtl;font-family:inherit;font-size:12px}
+.row .v.ok{color:var(--ok)}.row .v.warn{color:var(--warn)}.row .v.bad{color:var(--bad)}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* console */
+.console{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(170deg,var(--panel2),var(--panel));overflow:hidden}
+.console-h{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.transcript{flex:1 1 auto;min-height:120px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(90,150,255,.3) transparent}
+.msg{max-width:94%;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid transparent}
+.msg.user{align-self:flex-start;background:rgba(32,56,88,.55);border-color:rgba(70,150,255,.22)}
+.msg.assistant{align-self:flex-end;background:rgba(18,30,48,.75);border-color:rgba(70,150,255,.18)}
+.msg.system{align-self:center;background:rgba(255,95,109,.08);border-color:rgba(255,95,109,.25);color:#ffc9cd;font-size:12px;max-width:100%}
+.msg .head{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--dim);margin-bottom:4px;letter-spacing:.08em}
+.msg .speak{margin-inline-start:auto;background:none;border:0;color:var(--dim);cursor:pointer;font-size:12px;padding:0 2px}
+.msg .speak:hover{color:var(--accent)}
+.composer{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px;overflow:hidden}
+.composer-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+.composer textarea{flex:1 1 auto;min-width:0;width:100%;resize:none;height:44px;min-height:44px;max-height:120px;background:#070f1c;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:10px 12px;font:inherit;font-size:13px;line-height:1.5}
+.composer textarea::placeholder{color:var(--dim)}
+.center-action{width:44px;height:44px;border-radius:50%;border:1px solid rgba(56,208,255,.45);background:radial-gradient(circle,rgba(56,208,255,.28),rgba(10,20,36,.9));color:#dff6ff;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:.18s;flex:0 0 auto}
+.center-action:hover{box-shadow:0 0 18px rgba(56,208,255,.35)}
+.center-action.live{background:radial-gradient(circle,rgba(46,230,168,.4),rgba(8,26,22,.92));border-color:rgba(46,230,168,.7);animation:pulse 1.6s infinite}
+.center-action[disabled]{opacity:.4;cursor:not-allowed}
+.consent{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--dim);line-height:1.5}
+.consent input{accent-color:var(--accent);width:13px;height:13px}
+.composer-foot{display:flex;justify-content:space-between;gap:6px;row-gap:2px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--dim)}
+.composer-foot #voiceState{flex:1 1 100%;text-align:start;order:-1}
+kbd{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 4px;color:var(--muted);background:rgba(10,18,30,.8)}
+select{font:inherit;font-size:11px;background:#070f1c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+
+.log{max-height:118px;overflow-y:auto;font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--dim);padding:8px 12px;border-top:1px solid var(--line);scrollbar-width:thin}
+.log b{color:var(--muted);font-weight:500}
+.log .t{color:#4f6b90}
+
+/* ===== section 2: Operations ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kpi-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi-card .v{font-size:34px;font-weight:700;line-height:1}
+.kpi-card .l{margin-top:8px;font-weight:600}
+.kpi-card .h{color:var(--muted);font-size:12px;margin-top:4px}
+.kpi-card .split{display:flex;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.pill{padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:#1e4a33}.pill.bad{color:var(--bad);border-color:#4a2226}.pill.warn{color:var(--warn);border-color:#4a3c1a}
+.centres{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.centre{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s}
+.centre:hover{border-color:var(--accent);transform:translateY(-2px)}
+.centre .t{font-weight:700;margin-bottom:6px}
+.centre .d{color:var(--muted);font-size:12px;line-height:1.6}
+.centre-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.centre-panel h3{margin:0 0 12px;font-size:15px}
+
+/* ===== section 3: Memory ===== */
+.memory-form{display:flex;gap:8px;margin-bottom:14px}
+.memory-form input{flex:1;background:#0a1220;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;font-size:13px}
+.memory-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.mem-tile{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+.mem-tile .v{font-size:24px;font-weight:700}
+.mem-tile .l{color:var(--muted);font-size:12px;margin-top:4px}
+
+/* ===== section 4: Apps ===== */
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.app-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);transition:.15s}
+.app-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.app-card .name{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px}
+.app-card .scope{color:var(--muted);font-size:12px;line-height:1.6}
+.app-card .src{color:var(--dim);font-size:10.5px;margin-top:auto;font-family:var(--mono);direction:ltr;text-align:left}
+.app-card.disabled{opacity:.55;cursor:not-allowed}
+.app-card.disabled:hover{transform:none;border-color:var(--line)}
+
+/* ===== boot overlay ===== */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(3,6,12,.92);backdrop-filter:blur(6px);padding:24px}
+.overlay[hidden]{display:none}
+.boot-card{width:min(520px,100%);font-family:var(--mono);font-size:12px;color:var(--muted);line-height:2}
+.boot-card h2{font-family:inherit;font-size:14px;letter-spacing:.28em;color:var(--accent);margin:0 0 14px}
+.boot-line{opacity:0;animation:bootIn .35s forwards}
+.boot-line .ok{color:var(--ok)}
+@keyframes bootIn{to{opacity:1}}
+.auth-card{width:min(430px,100%);text-align:center;border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(170deg,var(--panel2),var(--panel))}
+.auth-card h2{margin:0 0 8px;font-size:18px}
+.auth-card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 18px}
+.auth-card a{display:inline-block;text-decoration:none;padding:10px 22px;border-radius:12px;background:var(--accent);color:#04121f;font-weight:700}
+
+/* ===== responsive ===== */
+@media(max-width:1180px){
+  .hud-deck{grid-template-columns:260px minmax(0,1fr) 300px}
+}
+@media(max-width:960px){
+  body{overflow:auto}
+  .hud-deck{grid-template-columns:1fr;grid-auto-rows:minmax(280px,auto);height:auto}
+  .hud-col{overflow:visible}
+  .hud-col.scroll{overflow:visible}
+  .stage{min-height:360px;order:-1}
+  .console{min-height:380px}
+  .node .nm{display:none}
+  .node{width:34px;margin:-17px 0 0 -17px}
+  .alerts{flex-wrap:wrap;overflow:visible}
+  .alert{flex:1 1 100%}
+  .top-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+  .bixo-section{padding:18px 12px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .grid,.orbit,.node{animation:none !important}
+  .pulse{animation:none}
+}
+</style>
+</head>
+<body data-phase="boot" data-secure="yes">
+<div class="grid" aria-hidden="true"></div>
+
+<!-- ===== Brand bar ===== -->
+<header class="brandbar">
+  <div class="brand">
+    <div class="mark">BIXO</div>
+    <div>
+      <h1>BIXO HERO AI</h1>
+      <small>منصة المالك الموحَّدة · UNIFIED AGENT OPERATING SYSTEM</small>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="status" aria-live="polite">
+    <span class="chip"><span class="led"></span>جارٍ الاتصال…</span>
+  </div>
+  <div class="top-actions">
+    <span class="clock" id="clock">--:--</span>
+    <button class="btn" id="btnWake" type="button" title="وضع النداء">وضع النداء: مغلق</button>
+    <button class="btn on" id="btnVoice" type="button" title="صوت الردود">🔊 الصوت</button>
+    <button class="btn" id="btnFull" type="button" title="عرض كامل (F)">⛶</button>
+    <a class="btn primary" href="/hud" title="الشاشة الكاملة">شاشة HUD</a>
+  </div>
+</header>
+
+<div class="alerts" id="alerts" hidden aria-live="polite"></div>
+
+<!-- ===== Section 1: HUD ===== -->
+<section class="bixo-section" id="hud-section" aria-label="قسم ١: واجهة التفاعل">
+  <div class="sec-head">
+    <div class="sec-num">١</div>
+    <div class="sec-titles">
+      <h2>واجهة التفاعل</h2>
+      <p>المحادثة، الصوت، النواة البصرية، وحالة الوكلاء والاتصال — كل ما في شاشة HUD ضروري هنا.</p>
+    </div>
+  </div>
+
+  <div class="hud-deck">
+    <!-- left col: telemetry -->
+    <div class="hud-col scroll" id="telemetry">
+      <section class="panel">
+        <div class="panel-h"><span>الإشارات الحيّة</span><span class="tag" id="tsNow">—</span></div>
+        <div class="panel-b">
+          <div class="kpis-mini" id="kpis"></div>
+          <div id="coreRows" style="margin-top:10px"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><span>الخدمات والانحراف</span><span class="tag" id="driftTag">—</span></div>
+        <div class="panel-b mini" id="driftBody"><div class="empty">جارٍ القراءة…</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><span>المهام والعمليات</span><span class="tag" id="opsTag">—</span></div>
+        <div class="panel-b mini" id="opsBody"><div class="empty">جارٍ القراءة…</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><span>الموافقات</span><span class="tag" id="approvalsTag">—</span></div>
+        <div class="panel-b mini" id="approvalsBody"><div class="empty">لا شيء بانتظارك</div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-h"><span>المشروعات</span><span class="tag" id="projectsTag">—</span></div>
+        <div class="panel-b mini" id="projectsBody"><div class="empty">جارٍ القراءة…</div></div>
+      </section>
+    </div>
+
+    <!-- center stage -->
+    <section class="stage" id="stage" aria-label="نواة BIXO">
+      <canvas id="orb" aria-hidden="true"></canvas>
+      <div class="orbit" id="orbit" aria-hidden="true"></div>
+      <div class="core-label">
+        <div class="core-state" id="stateLabel" role="status" aria-live="polite">تهيئة</div>
+        <div class="core-hint" id="stateHint">اضغط الميكروفون أو اكتب أمرًا</div>
+      </div>
+      <div class="captions" id="captions"></div>
+      <div class="stage-tools">
+        <button class="btn" id="btnUsage" type="button">الاستهلاك</button>
+        <button class="btn" id="btnHelp" type="button">المزايا</button>
+      </div>
+    </section>
+
+    <!-- right col: console -->
+    <div class="hud-col">
+      <div class="console">
+        <div class="console-h">
+          <span>المحادثة الصوتية</span>
+          <span class="tag" id="threadTag">—</span>
+        </div>
+        <div class="transcript" id="transcript" aria-live="polite" aria-relevant="additions"></div>
+        <div class="log" id="log" aria-hidden="true"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="composer-row">
+            <button class="center-action" id="mic" type="button" title="استماع (مسافة)" aria-label="بدء الاستماع">🎙</button>
+            <textarea id="cmd" rows="1" placeholder="اكتب أمرًا لبيكسو…" aria-label="نص الأمر"></textarea>
+            <button class="btn primary" id="send" type="submit" style="height:44px;padding:0 16px">إرسال</button>
+          </div>
+          <label class="consent"><input type="checkbox" id="memConsent"> أسمح بإرسال الذكريات المسترجعة للنموذج لهذه الرسالة فقط</label>
+          <div class="composer-foot">
+            <span><kbd>مسافة</kbd> استماع · <kbd>Esc</kbd> إيقاف · <kbd>F</kbd> عرض كامل · <kbd>M</kbd> كتم</span>
+            <span id="voiceState">—</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Section 2: Operations ===== -->
+<section class="bixo-section" id="ops-section" aria-label="قسم ٢: مركز العمليات">
+  <div class="sec-head">
+    <div class="sec-num">٢</div>
+    <div class="sec-titles">
+      <h2>مركز العمليات</h2>
+      <p>المؤشرات الحيّة ومركز المراقبة وكل ما يجري عبر الوكلاء والموافقات والمشاريع. مرجع القرارات اليومية.</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="v" id="kpi-agents">—</div><div class="l">الوكلاء</div><div class="h">حالة الاتصال والتشغيل</div></div>
+    <div class="kpi-card"><div class="v" id="kpi-projects">—</div><div class="l">المشروعات</div><div class="h">مفتوحة وقيد التنفيذ</div><div class="split" id="kpi-projects-split"></div></div>
+    <div class="kpi-card"><div class="v" id="kpi-approvals">—</div><div class="l">الموافقات</div><div class="h">في انتظار المالك</div></div>
+    <div class="kpi-card"><div class="v" id="kpi-tasks">—</div><div class="l">المهام</div><div class="h">ناجحة وفاشلة وجارية</div><div class="split" id="kpi-tasks-split"></div></div>
+  </div>
+
+  <h2 style="margin-top:24px;font-size:15px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">مراكز فرعية</h2>
+  <div class="centres">
+    <div class="centre" data-view="agents"><div class="t">👥 الوكلاء والمهارات</div><div class="d">حالة كل وكيل، آخر عملية، والمهارات المخصصة له</div></div>
+    <div class="centre" data-view="projects"><div class="t">📁 المشروعات والملفات</div><div class="d">المشاريع الفعلية، الملفات والاختبارات والتقدّم</div></div>
+    <div class="centre" data-view="files"><div class="t">🗃 مستكشف الملفات</div><div class="d">قراءة ملفات المشروع وعرض الفروقات — بدون كتابة أو تنفيذ</div></div>
+    <div class="centre" data-view="logs"><div class="t">🖥 سجل التشغيل</div><div class="d">آخر سطور خدمة المنسق من journalctl — قراءة فقط</div></div>
+    <div class="centre" data-view="tasks"><div class="t">🗂 المهام وسير العمل</div><div class="d">الجارية والناجحة والفاشلة مع سبب التوقف</div></div>
+    <div class="centre" data-view="memory"><div class="t">🧠 الذاكرة والمعرفة</div><div class="d">بحث دلالي وكلمات مفتاحية، المصدر والتاريخ ودرجة الصلة</div></div>
+    <div class="centre" data-view="business"><div class="t">📊 التداول والمحاسبة والتسويق</div><div class="d">حالة TIRO وFINO وWAVICA ومهامها المفتوحة</div></div>
+    <div class="centre" data-view="security"><div class="t">🛡️ الأمن والصلاحيات</div><div class="d">حالة المصادقة، بوابة الموافقة، وإيقاف الطوارئ</div></div>
+    <div class="centre" data-view="monitor"><div class="t">📡 المراقبة والتقارير</div><div class="d">صحة الخدمات، MCP، والاستهلاك</div></div>
+  </div>
+  <div class="centre-panel" id="view" hidden></div>
+</section>
+
+<!-- ===== Section 3: Memory & Knowledge ===== -->
+<section class="bixo-section" id="memory-section" aria-label="قسم ٣: الذاكرة والمعرفة">
+  <div class="sec-head">
+    <div class="sec-num">٣</div>
+    <div class="sec-titles">
+      <h2>الذاكرة والمعرفة</h2>
+      <p>ذاكرة المحادثات، البحث في المعرفة، مصادر المعلومات الرسمية، وحالة قاعدة التضمين. استخدمها للحفظ والاسترجاع.</p>
+    </div>
+  </div>
+
+  <div class="memory-stats" id="memoryStats">
+    <div class="mem-tile"><div class="v" id="memTotal">—</div><div class="l">إجمالي السجلات</div></div>
+    <div class="mem-tile"><div class="v" id="memEmbedded">—</div><div class="l">سجلات بتضمين</div></div>
+    <div class="mem-tile"><div class="v" id="memGroups">—</div><div class="l">مجموعات نشطة</div></div>
+    <div class="mem-tile"><div class="v" id="memRecent">—</div><div class="l">عمليات آخر 24 ساعة</div></div>
+  </div>
+
+  <form class="memory-form" id="memForm">
+    <input type="search" id="memQuery" placeholder="ابحث في الذاكرة…" aria-label="استعلام الذاكرة">
+    <button class="btn primary" type="submit">بحث</button>
+  </form>
+  <div class="centre-panel" id="memResults" aria-live="polite">
+    <div class="empty">اكتب عبارة للبحث. النتائج مرجعية وليست تعليمات تنفيذية.</div>
+  </div>
+</section>
+
+<!-- ===== Section 4: Specialized Apps ===== -->
+<section class="bixo-section" id="apps-section" aria-label="قسم ٤: التطبيقات المتخصصة">
+  <div class="sec-head">
+    <div class="sec-num">٤</div>
+    <div class="sec-titles">
+      <h2>التطبيقات المتخصصة</h2>
+      <p>كل وكيل يقود مجالًا في BIXO HERO AI. الفتح يعتمد على البوابة الموحدة للملالك فقط.</p>
+    </div>
+  </div>
+  <div class="apps-grid" id="appsGrid">
+    <div class="app-card" data-app="fino">
+      <div class="name">🧾 FINO — المحاسبة</div>
+      <div class="scope">دفتر الأستاذ، الفواتير، التقارير الضريبية، ربط البنوك وكشف الفروقات.</div>
+      <div class="src">bixoheroai-fino.service · 127.0.0.1:8001</div>
+    </div>
+    <div class="app-card" data-app="tiro">
+      <div class="name">📈 TIRO — التداول</div>
+      <div class="scope">قواعد الاستثمار، المحافظ الورقية، تنبيهات السوق، وقرارات الشراء/البيع المراجعة.</div>
+      <div class="src">agent · paper-trading only</div>
+    </div>
+    <div class="app-card" data-app="vira">
+      <div class="name">🛡️ VIRA — الأمن</div>
+      <div class="scope">مراجعة الصلاحيات، تحليل الانحرافات، بوابة الموافقة، سجل التدقيق الأمني.</div>
+      <div class="src">agent · read-only</div>
+    </div>
+    <div class="app-card" data-app="diva">
+      <div class="name">🎨 DIVA — المحتوى</div>
+      <div class="scope">إنتاج العروض والشعارات والأفكار لاستخدام الواجهة الثانوية (العائلة).</div>
+      <div class="src">agent · content-design</div>
+    </div>
+    <div class="app-card" data-app="sira">
+      <div class="name">🔍 SIRA — البحث</div>
+      <div class="scope">دائرة المصادر الرسمية والتحقق والتغذية الراجعة لقاعدة المعرفة.</div>
+      <div class="src">bixo-sira-monitor.service</div>
+    </div>
+    <div class="app-card" data-app="niro">
+      <div class="name">🧪 NIRO — المراجعة</div>
+      <div class="scope">دورة R&D لمراجعة المزودين والذاكرة والمنسّق، وبلاغ الفجوات للموافقة.</div>
+      <div class="src">bixo-niro-rd.service</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== boot & auth overlays ===== -->
+<div class="overlay" id="boot">
+  <div class="boot-card">
+    <h2>BIXO HERO AI</h2>
+    <div id="bootLines"></div>
+  </div>
+</div>
+<div class="overlay" id="auth" hidden>
+  <div class="auth-card">
+    <h2>انتهت جلسة المالك</h2>
+    <p>المنصة تعمل بجلسة المالك نفسها. سجّل الدخول من صفحة المحادثة ثم عد إلى <code>/command-center</code>.</p>
+    <a href="/">فتح صفحة الدخول</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   BIXO HERO AI Platform — runtime glue
+   Modules: state polling · canvas orb · voice (TTS+STT) · chat ·
+            centres · memory search · boot
+   Hooks: /api/cc/hud/state, /api/cc/hud/usage, /api/cc/hud/voices,
+         /api/cc/hud/tts, /api/cc/hud/transcribe, /api/chat,
+         /api/cc/summary, /api/cc/agents, /api/cc/projects,
+         /api/cc/memory, /api/cc/approvals, /api/cc/tasks
+   ===================================================================== */
+const TAU = Math.PI*2;
+const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => (
+  { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+));
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const PHASES = {
+  boot:      { label: "تهيئة",   hint: "أربط النواة والوكلاء…",            color: "#38d0ff" },
+  idle:      { label: "جاهز",    hint: "اضغط الميكروفون أو اكتب أمرًا",     color: "#38d0ff" },
+  listening: { label: "أسمعك",   hint: "تحدث الآن… اضغط Esc للإيقاف",       color: "#2ee6a8" },
+  thinking:  { label: "أفكر",    hint: "الوكلاء يعملون على طلبك…",          color: "#ffc247" },
+  speaking:  { label: "أتحدث",   hint: "اضغط الميكروفون أو Esc للمقاطعة",    color: "#a98bff" },
+  error:     { label: "انتباه",  hint: "راجع سجل الأحداث في الأسفل",        color: "#ff5f6d" },
+};
+
+const S = {
+  phase: "boot", voiceOn: true, wake: false, listening: false, requestingMic: false,
+  thread: null, memoryConsent: false, data: null, failures: 0, linkDown: false,
+  micAnalyser: null, micFreq: null, micTime: null, recorder: null, recordChunks: [],
+  recordFrame: 0, speechDetected: false, recordingCancelled: false,
+  ttsAnalyser: null, ttsFreq: null, audioCtx: null, micStream: null, recognition: null,
+  audioSource: null, utterance: null, synthUntil: 0, level: 0, levelTarget: 0,
+  chatAbort: null, booted: false, lastAlerts: "", voiceServer: false, browserVoices: [],
+};
+
+/* ----- utilities ----- */
+function log(kind, text){
+  const box = $("log"); const row = document.createElement("div");
+  const t = new Date().toLocaleTimeString("ar-SA-u-nu-latn", { hour12: false });
+  row.innerHTML = `<span class="t">${esc(t)}</span> <b>${esc(kind)}</b> ${esc(text)}`;
+  box.appendChild(row);
+  while (box.childElementCount > 200) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+function setPhase(phase, hint){
+  S.phase = phase;
+  const meta = PHASES[phase] || PHASES.idle;
+  document.body.dataset.phase = phase;
+  $("stateLabel").textContent = meta.label;
+  $("stateHint").textContent = hint || meta.hint;
+  $("mic").classList.toggle("live", phase === "listening");
+}
+function note(text){ $("captions").innerHTML = `<b>${esc(text)}</b>`; }
+function setLink(ok, text){
+  const chips = $("chips"); const existing = chips.querySelector('[data-chip="link"]');
+  if (!ok){
+    S.linkDown = true;
+    if (existing) existing.className = "chip bad";
+    else chip("link", "الرابط", "منقطع", "bad");
+    setPhase("error", text || "انقطع الاتصال بالنواة");
+  } else if (existing){
+    existing.remove();
+    if (S.linkDown && S.phase === "error") setPhase(S.listening ? "listening" : "idle");
+    S.linkDown = false;
+  }
+}
+
+function tickClock(){
+  try {
+    $("clock").textContent = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", {
+      timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    }).format(new Date());
+  } catch (_) { $("clock").textContent = new Date().toLocaleTimeString(); }
+}
+setInterval(tickClock, 1000); tickClock();
+
+function chip(key, label, value, level){
+  const chips = $("chips");
+  const placeholder = chips.querySelector(".chip:not([data-chip])");
+  if (placeholder) placeholder.remove();
+  let el = chips.querySelector(`[data-chip="${key}"]`);
+  if (!el){
+    el = document.createElement("span"); el.className = "chip"; el.dataset.chip = key;
+    el.innerHTML = `<span class="led"></span><span class="lbl"></span>`;
+    chips.appendChild(el);
+  }
+  el.className = `chip ${level || ""}`;
+  el.querySelector(".lbl").innerHTML = `${esc(label)} <b>${esc(value)}</b>`;
+  return el;
+}
+
+function kpiCard(value, label, sub){
+  return `<div class="kpi-m"><div class="v">${esc(value ?? 0)}</div><div class="l">${esc(label || "")}</div>${sub ? `<div class="h">${esc(sub)}</div>` : ""}</div>`;
+}
+function row(label, value, cls){
+  return `<div class="row"><span class="k">${esc(label)}</span><span class="v ${cls === "ok" || cls === "warn" || cls === "bad" ? cls : "rtl"}">${esc(value ?? "—")}</span></div>`;
+}
+
+function renderAlerts(alerts){
+  const box = $("alerts"); const signature = JSON.stringify(alerts);
+  if (signature === S.lastAlerts) return;
+  S.lastAlerts = signature;
+  box.innerHTML = alerts.map((a) => `<div class="alert ${a.level === "bad" ? "bad" : "warn"}">${a.level === "bad" ? "⛔" : "⚠"} ${esc(a.text)}</div>`).join("");
+  box.hidden = alerts.length === 0;
+}
+
+function reactToChanges(d){
+  const badge = d.drift || {};
+  if ((badge.count || 0) > 0){
+    const key = "drift:" + badge.count;
+    if (!S["seen_" + key]){ S["seen_" + key] = true; log("خدمات", `${badge.count} انحراف عن systemd`); }
+  }
+  if ((d.approvals || []).length && !S.seenApprovals){
+    S.seenApprovals = true; log("موافقات", `${d.approvals.length} بانتظار قرارك`);
+  }
+}
+
+function renderHudPanels(d){
+  S.data = d;
+  const core = d.core || {}; const drift = d.drift || {};
+  const tasks = (d.kpis || {}).tasks || {}; const memory = d.memory || {};
+  chip("core", "النواة", core.status || "—", core.status === "ok" ? "ok" : "bad");
+  chip("store", "التخزين", core.persistence || "—", core.persistence && core.persistence !== "—" ? "ok" : "warn");
+  chip("guard", "حاجز المحتوى", (core.content_guard || {}).status || "—", (core.content_guard || {}).status === "active" ? "ok" : "warn");
+  chip("agents", "الوكلاء", `${(d.agents || []).length}`, "ok");
+  chip("mem", "الذاكرة", `${memory.total ?? 0}`, "ok");
+  chip("drift", "انحراف الخدمات", `${drift.count ?? 0}`, (drift.count || 0) ? "warn" : "ok");
+  if (core.estop) chip("estop", "الطوارئ", "مفعّل", "bad");
+  else { const stop = $("chips").querySelector('[data-chip="estop"]'); if (stop) stop.remove(); }
+  if ((d.degraded || []).length) chip("degraded", "مصادر متعذرة", d.degraded.join("، "), "warn");
+  else { const deg = $("chips").querySelector('[data-chip="degraded"]'); if (deg) deg.remove(); }
+
+  $("tsNow").textContent = (d.generated_at || "").slice(11, 19);
+  const k = d.kpis || {};
+  $("kpis").innerHTML = [
+    kpiCard(k.agents && k.agents.value, k.agents && k.agents.label, ""),
+    kpiCard(k.projects && k.projects.value, "المشروعات", `مفتوحة ${(k.projects || {}).open ?? 0}`),
+    kpiCard(k.approvals && k.approvals.value, "الموافقات", ""),
+    kpiCard(tasks.value, "المهام", `جارية ${tasks.running ?? 0} · فاشلة ${tasks.failed ?? 0}`),
+  ].join("");
+  $("coreRows").innerHTML = [
+    row("المصادقة", core.auth, core.auth === "enforced" ? "ok" : "warn"),
+    row("الطوارئ", core.estop ? "مفعّل" : "غير مفعّل", core.estop ? "bad" : "ok"),
+    row("MCP", `${((core.mcp || {}).configured ?? 0)} خادم · ${(core.mcp || {}).status || "—"}`, "rtl"),
+    row("الذاكرة", `${memory.total ?? 0} سجل · ${memory.embedded ?? 0} بتضمين`, "rtl"),
+  ].join("");
+
+  $("driftTag").textContent = drift.status || "—";
+  const findings = drift.findings || [];
+  $("driftBody").innerHTML = findings.length
+    ? findings.map((f) => `<div class="item"><div>${esc(f.kind || f.reason || "انحراف")}</div><div class="meta">${esc(f.unit || f.port || f.pid || "")}</div></div>`).join("")
+    : `<div class="empty">${drift.count ? esc(drift.count) + " انحراف" : "كل الخدمات داخل systemd"}</div>`;
+
+  const running = (d.operations || {}).running || [];
+  const failed = (d.operations || {}).failed || [];
+  const completed = (d.operations || {}).completed || [];
+  $("opsTag").textContent = `${running.length} جارية · ${failed.length} فاشلة`;
+  $("opsBody").innerHTML = [
+    ...running.map((o) => `<div class="item"><div>${esc(o.task || "مهمة")}</div><div class="meta">${esc(o.agent || "—")} · جارية</div></div>`),
+    ...failed.slice(-3).map((o) => `<div class="item"><div>${esc(o.task || "مهمة")}</div><div class="meta">${esc(o.agent || "—")} · ${esc(o.reason || "فشل")}</div></div>`),
+    ...(running.length + failed.length ? [] : completed.slice(-2).map((o) => `<div class="item"><div>${esc(o.task || "مهمة")}</div><div class="meta">${esc(o.agent || "—")} · منجزة</div></div>`)),
+    ...((running.length + failed.length + completed.length) ? [] : [`<div class="empty">لا عمليات حديثة</div>`]),
+  ].join("");
+
+  const approvals = d.approvals || [];
+  $("approvalsTag").textContent = `${approvals.length}`;
+  $("approvalsBody").innerHTML = approvals.length
+    ? approvals.map((a) => `<div class="item"><div>${esc(a.summary || a.action || a.code || "موافقة")}</div><div class="meta">${esc(a.agent || "")} · ${esc(a.code || "")}</div></div>`).join("")
+    : `<div class="empty">لا شيء بانتظارك</div>`;
+
+  const projects = d.projects || [];
+  $("projectsTag").textContent = `${k.projects ? k.projects.value : projects.length}`;
+  $("projectsBody").innerHTML = projects.length
+    ? projects.map((p) => `<div class="item"><div>${esc(p.slug)}</div><div class="meta">${esc(p.status || "—")} · تقدّم ${esc(p.progress ?? 0)}%</div><div class="bar"><i style="width:${Math.max(0, Math.min(100, Number(p.progress) || 0))}%"></i></div></div>`).join("")
+    : `<div class="empty">لا مشروعات</div>`;
+
+  // ops section KPIs share the same source
+  $("kpi-agents").textContent = (k.agents && k.agents.value) ?? "—";
+  $("kpi-projects").textContent = (k.projects && k.projects.value) ?? "—";
+  $("kpi-approvals").textContent = (k.approvals && k.approvals.value) ?? "—";
+  $("kpi-tasks").textContent = tasks.value ?? "—";
+  $("kpi-projects-split").innerHTML = `<span class="pill ok">مفتوحة ${(k.projects || {}).open ?? 0}</span>`;
+  $("kpi-tasks-split").innerHTML = `<span class="pill warn">جارية ${tasks.running ?? 0}</span><span class="pill ok">ناجحة ${tasks.completed ?? 0}</span><span class="pill bad">فاشلة ${tasks.failed ?? 0}</span>`;
+
+  // memory tiles share the same source
+  $("memTotal").textContent = memory.total ?? 0;
+  $("memEmbedded").textContent = memory.embedded ?? 0;
+  const groups = (memory.groups || 0); $("memGroups").textContent = groups || "—";
+
+  renderAlerts(d.alerts || []);
+  updateAgents(d.agents || []);
+  reactToChanges(d);
+}
+
+function updateAgents(agents){
+  const orbit = $("orbit"); const stage = $("stage");
+  const rect = stage.getBoundingClientRect();
+  const radius = Math.max(80, Math.min(rect.width, rect.height) / 2 - 46);
+  const cx = rect.width / 2; const cy = rect.height / 2;
+  if (!orbit.dataset.count || Number(orbit.dataset.count) !== agents.length){
+    orbit.dataset.count = String(agents.length);
+    orbit.innerHTML = agents.map((a) => `
+      <div class="node" data-agent="${esc(a.id)}" title="${esc(a.title)}">
+        <div class="orb">${esc(a.emoji)}<span class="led"></span></div>
+        <div class="nm">${esc(String(a.id).toUpperCase())}</div>
+      </div>`).join("");
+  }
+  const escapeId = window.CSS && CSS.escape ? (value) => CSS.escape(value) : (value) => String(value).replace(/"/g, '\\"');
+  agents.forEach((a, i) => {
+    const node = orbit.querySelector(`[data-agent="${escapeId(a.id)}"]`);
+    if (!node) return;
+    const angle = (i / agents.length) * TAU - Math.PI / 2;
+    node.style.left = (cx + Math.cos(angle) * radius) + "px";
+    node.style.top = (cy + Math.sin(angle) * radius) + "px";
+    node.className = "node " + (a.status === "موقوف" ? "st-down" : (a.healthy ? "st-ok" : "st-warn"));
+    node.title = `${a.title} — ${a.status} · عمليات ${a.operations}`;
+  });
+}
+window.addEventListener("resize", () => { if (S.data) updateAgents(S.data.agents || []); });
+
+/* ----- canvas orb ----- */
+const orb = { cv: $("orb"), ctx: null, w: 0, h: 0, R: 200 };
+orb.ctx = orb.cv.getContext("2d");
+const particles = Array.from({ length: reduceMotion ? 18 : 42 }, (_, i) => ({
+  a: (i / 42) * TAU, r: 0.40 + ((i*37)%100)/100 * 0.24,
+  speed: 0.00012 + ((i*13)%10)/90000, size: 0.8 + ((i*7)%10)/8,
+}));
+function resizeCanvas(){
+  const stage = $("stage"); const rect = stage.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  orb.w = rect.width; orb.h = rect.height;
+  orb.cv.width = Math.max(1, Math.round(rect.width * dpr));
+  orb.cv.height = Math.max(1, Math.round(rect.height * dpr));
+  orb.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  orb.R = Math.min(orb.w, orb.h) / 2 - 10;
+}
+new ResizeObserver(resizeCanvas).observe($("stage"));
+resizeCanvas();
+
+function activeAudio(){
+  if (S.ttsAnalyser && S.ttsFreq) return { analyser: S.ttsAnalyser, freq: S.ttsFreq };
+  if (S.micAnalyser && S.micFreq) return { analyser: S.micAnalyser, freq: S.micFreq };
+  return null;
+}
+function audioLevel(now){
+  const live = activeAudio();
+  if (live){
+    live.analyser.getByteFrequencyData(live.freq);
+    let sum = 0; for (let i = 0; i < live.freq.length; i++) sum += live.freq[i];
+    S.levelTarget = Math.min(1, (sum / live.freq.length) / 128); return;
+  }
+  if (S.synthUntil > now){
+    S.levelTarget = 0.28 + 0.22 * Math.abs(Math.sin(now / 90)) * Math.abs(Math.sin(now / 37)); return;
+  }
+  S.levelTarget = S.phase === "listening" ? 0.16 : 0.05;
+}
+function hexA(hex, alpha){
+  const value = hex.replace("#", "");
+  const r = parseInt(value.slice(0,2),16);
+  const g = parseInt(value.slice(2,4),16);
+  const b = parseInt(value.slice(4,6),16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+function drawFrame(now){
+  const ctx = orb.ctx; const { w, h, R } = orb; const cx = w/2, cy = h/2;
+  const color = (PHASES[S.phase] || PHASES.idle).color;
+  audioLevel(now); S.level += (S.levelTarget - S.level) * 0.14;
+  ctx.clearRect(0,0,w,h); const t = reduceMotion ? 0 : now/1000;
+  ctx.save(); ctx.translate(cx, cy);
+  ctx.strokeStyle = color;
+  for (let i = 0; i < 72; i++){
+    const a = (i/72)*TAU + t*0.03; const major = i%6 === 0;
+    ctx.globalAlpha = major ? 0.55 : 0.18; ctx.lineWidth = major ? 1.6 : 1;
+    const r1 = R*0.985; const r2 = r1 - (major ? 12 : 5);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*r1, Math.sin(a)*r1);
+    ctx.lineTo(Math.cos(a)*r2, Math.sin(a)*r2);
+    ctx.stroke();
+  }
+  const arcs = [
+    { r: 0.955, speed: 0.14, span: 1.25, width: 1.6, alpha: 0.55 },
+    { r: 0.885, speed: -0.09, span: 0.85, width: 2.4, alpha: 0.4 },
+    { r: 0.815, speed: 0.05, span: 1.9, width: 1.2, alpha: 0.32 },
+  ];
+  for (const arc of arcs){
+    ctx.globalAlpha = arc.alpha; ctx.lineWidth = arc.width;
+    ctx.beginPath();
+    ctx.arc(0,0,R*arc.r, t*arc.speed, t*arc.speed + arc.span);
+    ctx.stroke();
+  }
+  const bars = 96; ctx.lineCap = "round";
+  for (let i = 0; i < bars; i++){
+    const a = (i/bars)*TAU - Math.PI/2 + t*0.06;
+    let mag;
+    const live = activeAudio();
+    if (live) mag = live.freq[Math.floor((i/bars)*live.freq.length*0.7)] / 255;
+    else mag = 0.10 + 0.08*Math.abs(Math.sin(t*1.4 + i*0.42)) * (0.5 + S.level);
+    mag = Math.max(0.04, Math.min(1, mag * (0.65 + S.level * 0.9)));
+    const r1 = R*0.67; const r2 = r1 + 4 + mag*R*0.24;
+    ctx.globalAlpha = 0.22 + mag*0.62; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*r1, Math.sin(a)*r1);
+    ctx.lineTo(Math.cos(a)*r2, Math.sin(a)*r2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 0.5;
+  for (const p of particles){
+    const a = p.a + t*p.speed*(reduceMotion ? 0 : 60);
+    const r = R*p.r;
+    ctx.beginPath(); ctx.arc(Math.cos(a)*r, Math.sin(a)*r, p.size, 0, TAU);
+    ctx.fillStyle = color; ctx.fill();
+  }
+  const coreR = R*0.30 * (1 + S.level * 0.10);
+  const gradient = ctx.createRadialGradient(0,0, coreR*0.15, 0,0, coreR*1.85);
+  gradient.addColorStop(0, "rgba(255,255,255,.92)");
+  gradient.addColorStop(0.28, hexA(color, 0.85));
+  gradient.addColorStop(0.62, hexA(color, 0.18));
+  gradient.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.globalAlpha = 1; ctx.fillStyle = gradient;
+  ctx.beginPath(); ctx.arc(0,0,coreR*1.85, 0, TAU); ctx.fill();
+  ctx.globalAlpha = 0.9; ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(0,0,coreR*1.22, 0, TAU); ctx.stroke();
+  ctx.globalAlpha = 0.35; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(0,0,coreR*1.52, 0, TAU); ctx.stroke();
+  if (!reduceMotion){
+    ctx.globalAlpha = 0.20;
+    const sweep = ctx.createConicGradient ? ctx.createConicGradient(t*0.5, 0, 0) : null;
+    if (sweep){
+      sweep.addColorStop(0, hexA(color, 0));
+      sweep.addColorStop(0.12, hexA(color, 0.55));
+      sweep.addColorStop(0.2, hexA(color, 0));
+      ctx.fillStyle = sweep;
+      ctx.beginPath(); ctx.arc(0,0,coreR*1.5, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function loop(now){ if (!document.hidden) drawFrame(now); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+/* ----- transcript ----- */
+function addMsg(role, text, meta, ms){
+  const box = $("transcript"); const wrap = document.createElement("div");
+  wrap.className = "msg " + role;
+  const head = document.createElement("div"); head.className = "head";
+  const who = role === "user" ? "أنت" : role === "assistant" ? "BIXO" : "النظام";
+  const stamp = document.createElement("span");
+  stamp.textContent = who + (meta ? " · " + meta : "") + (ms ? " · " + ms + "ms" : "");
+  head.appendChild(stamp);
+  if (role === "assistant" && text){
+    const replay = document.createElement("button");
+    replay.type = "button"; replay.className = "speak"; replay.textContent = "🔊";
+    replay.title = "أعد قراءة الرد";
+    replay.addEventListener("click", () => speak(text));
+    head.appendChild(replay);
+  }
+  const body = document.createElement("div"); body.textContent = text;
+  wrap.append(head, body); box.appendChild(wrap); box.scrollTop = box.scrollHeight;
+  return wrap;
+}
+
+/* ----- voice (mic + TTS + STT) ----- */
+function audioCtx(){
+  if (!S.audioCtx) S.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (S.audioCtx.state === "suspended") S.audioCtx.resume().catch(() => {});
+  return S.audioCtx;
+}
+async function ensureMic(){
+  if (S.micStream) return S.micStream;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("no-media-devices");
+  S.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  const ctx = audioCtx(); const source = ctx.createMediaStreamSource(S.micStream);
+  const analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.75;
+  source.connect(analyser);
+  S.micAnalyser = analyser;
+  S.micFreq = new Uint8Array(analyser.frequencyBinCount);
+  S.micTime = new Uint8Array(analyser.fftSize);
+  return S.micStream;
+}
+function releaseMic(){
+  if (S.micStream){ S.micStream.getTracks().forEach((t) => t.stop()); S.micStream = null; }
+  S.micAnalyser = null; S.micFreq = null; S.micTime = null;
+}
+function recordingMime(){
+  if (!window.MediaRecorder) throw new Error("MediaRecorder غير مدعوم في المتصفح");
+  const candidates = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm"];
+  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || "";
+}
+async function transcribeRecording(blob){
+  if (!blob || blob.size < 1200) return;
+  note("بحوّل كلامك لنص…");
+  try {
+    const body = new FormData();
+    const ext = blob.type.includes("ogg") ? "ogg" : "webm";
+    body.append("file", blob, "bixo-mic." + ext);
+    const response = await fetch("/api/cc/hud/transcribe", { method: "POST", body });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.detail || ("HTTP " + response.status));
+    const text = String(data.text || "").trim();
+    if (!text){ note("ملحقتش ألتقط كلام واضح. جرّب تاني."); return; }
+    handleUtterance(text);
+    if (S.wake && !document.hidden && !["thinking","speaking"].includes(S.phase)){
+      setTimeout(() => { if (S.wake && !S.listening) startListening(true); }, 500);
+    }
+  } catch (error){
+    note("تعذّر تحويل الصوت لنص: " + (error.message || "خطأ"));
+    log("صوت", "فشل Whisper STT: " + (error.message || "unknown"));
+    setPhase("error");
+  }
+}
+function finishRecording(){
+  const recorder = S.recorder; if (!recorder || recorder.state === "inactive") return;
+  S.listening = false;
+  if (S.recordFrame) cancelAnimationFrame(S.recordFrame); S.recordFrame = 0;
+  try { recorder.stop(); } catch (_) {}
+}
+function monitorSpeech(){
+  if (!S.listening || !S.recorder || !S.micAnalyser || !S.micTime) return;
+  S.micAnalyser.getByteTimeDomainData(S.micTime);
+  let energy = 0;
+  for (let i = 0; i < S.micTime.length; i++){ const sample = (S.micTime[i] - 128) / 128; energy += sample * sample; }
+  const rms = Math.sqrt(energy / S.micTime.length);
+  const now = performance.now();
+  if (rms > 0.008){
+    S.speechDetected = true; S.lastSpeechAt = now;
+    if (!S.recordStartedAt) S.recordStartedAt = now;
+  }
+  if (S.speechDetected && ((now - S.lastSpeechAt) > 1350 || (now - S.recordStartedAt) > 22000)){
+    finishRecording(); return;
+  }
+  S.recordFrame = requestAnimationFrame(monitorSpeech);
+}
+function normalizeArabic(text){
+  return String(text || "")
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[ؤئ]/g, "ء").toLowerCase();
+}
+const WAKE_RE = /(?:يا\s+)?(بيكسو|بيكس|بيكسو\s+هيرو|bixo|bickso)/i;
+function handleUtterance(raw){
+  const text = String(raw || "").trim(); if (!text) return;
+  note("سمعت: " + text); log("صوت", text.slice(0,120));
+  if (handleLocalCommand(text)) return;
+  if (S.wake){
+    const normalized = normalizeArabic(text);
+    const match = normalized.match(WAKE_RE);
+    if (!match) return;
+    const rest = normalized.slice(normalized.indexOf(match[0]) + match[0].length).trim().replace(/^[،,.!؟\s]+/, "");
+    if (!rest){ note("نعم يا باسل؟"); startListening(true); return; }
+    ask(rest); return;
+  }
+  ask(text);
+}
+function handleLocalCommand(text){
+  const t = normalizeArabic(text).trim();
+  if (t.length > 28) return false;
+  if (/^(توقف|قف|اسكت|ايقاف|اوقف|كفايه|توقفي|ستوب|stop)$/.test(t)){ stopAll(true); return true; }
+  if (/^(امسح|مسح)\s*(الشاشه|المحادثه|اللوج|كل حاجه)?$/.test(t)){ $("transcript").innerHTML = ""; log("أمر", "مسح المحادثة"); return true; }
+  if (/(شاشه كامله|وضع العرض|عرض كامل|fullscreen)/.test(t)){ toggleFullscreen(); return true; }
+  if (/^(اكتم|كتم|اسكت الصوت|اقفل الصوت)$/.test(t)){ setVoice(false); return true; }
+  if (/^(شغل الصوت|الصوت علي|افتح الصوت)$/.test(t)){ setVoice(true); return true; }
+  return false;
+}
+async function startListening(fromWake){
+  if (S.phase === "speaking") stopAudio();
+  if (S.listening || S.requestingMic) return;
+  S.requestingMic = true;
+  try {
+    await ensureMic();
+    const mimeType = recordingMime();
+    const recorder = new MediaRecorder(S.micStream, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 96000 });
+    S.recorder = recorder; S.recordChunks = []; S.speechDetected = false;
+    S.recordStartedAt = 0; S.lastSpeechAt = 0; S.recordingCancelled = false;
+    recorder.ondataavailable = (event) => { if (event.data && event.data.size) S.recordChunks.push(event.data); };
+    recorder.onerror = () => { log("صوت", "تعذر تسجيل الميكروفون"); stopListening(); };
+    recorder.onstop = async () => {
+      const blob = new Blob(S.recordChunks, { type: recorder.mimeType || "audio/webm" });
+      const shouldTranscribe = !S.recordingCancelled && S.speechDetected;
+      S.recordChunks = []; S.recorder = null; releaseMic();
+      if (shouldTranscribe) await transcribeRecording(blob);
+      else if (!S.recordingCancelled && S.wake && !["thinking","speaking"].includes(S.phase)){
+        setTimeout(() => { if (S.wake && !S.listening) startListening(true); }, 450);
+      } else if (S.phase === "listening") setPhase("idle");
+    };
+    recorder.start(250); S.listening = true; setPhase("listening");
+    S.recordFrame = requestAnimationFrame(monitorSpeech);
+    if (!fromWake) note("اتكلم دلوقتي… هبعت كلامك تلقائي بعد ما تسكت لحظة.");
+  } catch (error){
+    note("الميكروفون غير متاح: " + (error && error.message ? error.message : "خطأ"));
+    log("صوت", "تعذر بدء التسجيل"); releaseMic();
+  } finally { S.requestingMic = false; }
+}
+function stopListening(){
+  S.listening = false; S.recordingCancelled = true;
+  if (S.recordFrame) cancelAnimationFrame(S.recordFrame); S.recordFrame = 0;
+  if (S.recorder && S.recorder.state !== "inactive"){ try { S.recorder.stop(); } catch (_) {} }
+  else { S.recorder = null; releaseMic(); }
+  if (!["thinking","speaking","error"].includes(S.phase)) setPhase("idle");
+}
+function stopAudio(){
+  if (S.audioSource){ try { S.audioSource.stop(); } catch (_) {} S.audioSource = null; }
+  S.synthUntil = 0; S.ttsAnalyser = null; S.ttsFreq = null;
+  if (window.speechSynthesis){ try { speechSynthesis.cancel(); } catch (_) {} }
+  if (S.phase === "speaking") setPhase("idle");
+}
+function stopAll(announce){
+  if (S.chatAbort){ try { S.chatAbort.abort(); } catch (_) {} S.chatAbort = null; }
+  stopAudio(); stopListening();
+  if (announce){ note("أوقفت."); log("أمر", "إيقاف فوري"); }
+}
+function cleanForSpeech(text){
+  let value = String(text || "")
+    .replace(/```[\s\S]*?```/g, " كود على الشاشة. ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/[*_#>|]+/g, " ")
+    .replace(/\[(.*?)\]\(.*?\)/g, "$1")
+    .replace(/\s+/g, " ").trim();
+  if (value.length > 780){
+    const cut = value.slice(0, 780);
+    const lastStop = Math.max(cut.lastIndexOf("."), cut.lastIndexOf("؟"), cut.lastIndexOf("!"));
+    value = (lastStop > 240 ? cut.slice(0, lastStop + 1) : cut) + " … التفاصيل على الشاشة.";
+  }
+  return value;
+}
+async function speak(text){
+  if (!S.voiceOn) return;
+  const clean = cleanForSpeech(text); if (!clean) return;
+  stopAudio(); setPhase("speaking");
+  try {
+    const response = await fetch("/api/cc/hud/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: clean, voice: "ar", rate: 150, pitch: 45 }) });
+    if (!response.ok) throw new Error("tts " + response.status);
+    const buffer = await response.arrayBuffer();
+    await playBuffer(buffer);
+  } catch (_) { browserSpeak(clean); }
+}
+async function playBuffer(buffer){
+  const ctx = audioCtx();
+  const decoded = await ctx.decodeAudioData(buffer.slice(0));
+  const source = ctx.createBufferSource();
+  source.buffer = decoded;
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.8;
+  source.connect(analyser); analyser.connect(ctx.destination);
+  S.audioSource = source; S.ttsAnalyser = analyser; S.ttsFreq = new Uint8Array(analyser.frequencyBinCount);
+  await new Promise((resolve) => { source.onended = resolve; source.start(); });
+  if (S.audioSource === source){
+    S.audioSource = null; S.ttsAnalyser = null; S.ttsFreq = null;
+    if (S.phase === "speaking") setPhase("idle");
+    if (S.wake && !document.hidden) startListening(true);
+  }
+}
+function pickArabicVoice(){
+  const voices = S.browserVoices;
+  return voices.find((v) => /^ar/i.test(v.lang)) || voices.find((v) => /arabic|عربي/i.test(v.name)) || voices.find((v) => /^ar/i.test(v.voiceURI)) || null;
+}
+function browserSpeak(text){
+  if (!window.speechSynthesis){ setPhase(S.listening ? "listening" : "idle"); return; }
+  const utter = new SpeechSynthesisUtterance(text);
+  const voice = pickArabicVoice();
+  utter.lang = voice ? voice.lang : "ar-SA"; if (voice) utter.voice = voice;
+  utter.rate = 0.92; utter.pitch = 1.0;
+  utter.onstart = () => { setPhase("speaking"); S.synthUntil = performance.now() + Math.max(1200, text.length * 55); };
+  const finish = () => { S.synthUntil = 0; setPhase("idle"); if (S.wake && !document.hidden) startListening(true); };
+  utter.onend = finish; utter.onerror = finish;
+  S.utterance = utter; speechSynthesis.speak(utter);
+}
+function setVoice(on){
+  S.voiceOn = on; $("btnVoice").classList.toggle("on", on);
+  $("btnVoice").textContent = on ? "🔊 الصوت" : "🔇 مكتوم";
+  if (!on) stopAudio();
+  localStorage.setItem("bixo.platform.voice", on ? "1" : "0");
+}
+function refreshVoiceState(){
+  if (window.speechSynthesis) S.browserVoices = speechSynthesis.getVoices() || [];
+  const arabic = pickArabicVoice();
+  const parts = [];
+  if (S.voiceServer) parts.push("محرّك عربي محلي (Edge TTS)");
+  if (arabic) parts.push("صوت المتصفح: " + arabic.name);
+  else if (S.browserVoices.length) parts.push("لا صوت عربي في المتصفح");
+  else parts.push("أصوات المتصفح لسه تُحمّل");
+  $("voiceState").textContent = parts.join(" · ");
+}
+if (window.speechSynthesis){
+  speechSynthesis.onvoiceschanged = refreshVoiceState;
+  refreshVoiceState(); setTimeout(refreshVoiceState, 1200);
+}
+
+/* ----- chat ----- */
+function newThread(){
+  const cryptoObj = window.crypto || {};
+  if (cryptoObj.randomUUID) return cryptoObj.randomUUID();
+  return "hud-" + Date.now().toString(16) + "-" + Math.random().toString(16).slice(2, 10);
+}
+S.thread = sessionStorage.getItem("bixo.platform.thread") || newThread();
+sessionStorage.setItem("bixo.platform.thread", S.thread);
+$("threadTag").textContent = "جلسة " + S.thread.slice(0, 8);
+
+async function ask(text){
+  const message = String(text || "").trim(); if (!message) return;
+  addMsg("user", message); log("طلب", message.slice(0,120)); setPhase("thinking"); stopListening();
+  const controller = new AbortController(); S.chatAbort = controller;
+  const started = performance.now();
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+      body: JSON.stringify({ message, thread_id: S.thread, include_memory: S.memoryConsent }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401){ authLost(); return; }
+    if (!response.ok) throw new Error(data.detail || "HTTP " + response.status);
+    S.memoryConsent = false; $("memConsent").checked = false;
+    const answer = data.answer ?? (data.result && data.result.answer) ?? "";
+    const meta = [data.provider, data.domain, data.delegated_agent, data.supervisor && data.supervisor !== "basillio" ? data.supervisor : ""].filter(Boolean).join(" · ");
+    if (!answer){ addMsg("system", "وصل رد بلا نص. راجع مركز التحكم."); setPhase("error"); return; }
+    addMsg("assistant", answer, meta, Math.round(performance.now() - started));
+    log("رد", (meta || "—") + " · " + answer.length + " حرفًا");
+    speak(answer);
+  } catch (error){
+    if (error.name === "AbortError"){ addMsg("system", "أُوقف الطلب بأمر منك."); setPhase("idle"); }
+    else { addMsg("system", "تعذّر الوصول إلى النواة: " + error.message); setPhase("error"); log("خطأ", error.message); }
+  } finally { if (S.chatAbort === controller) S.chatAbort = null; }
+}
+
+/* ----- polling + usage ----- */
+async function pollState(){
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch("/api/cc/hud/state", { signal: controller.signal, cache: "no-store" });
+    if (response.status === 401){ authLost(); return; }
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    renderHudPanels(await response.json());
+    S.failures = 0; setLink(true);
+  } catch (error){
+    S.failures += 1;
+    setLink(false, error.name === "AbortError" ? "انتهت مهلة قراءة النواة" : "انقطع الاتصال بالنواة");
+  } finally {
+    clearTimeout(timer);
+    const delay = document.hidden ? 15000 : (S.failures ? Math.min(30000, 3000 * S.failures) : 5000);
+    setTimeout(pollState, delay);
+  }
+}
+async function loadUsage(){
+  try {
+    const response = await fetch("/api/cc/hud/usage", { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    const rows = data.runs || [];
+    const totals = (data.summary && (data.summary.totals || data.summary)) || {};
+    log("استهلاك", `${rows.length} تشغيل حديث · توكن ${totals.total_tokens ?? totals.tokens ?? "—"}`);
+  } catch (_) {}
+}
+function authLost(){
+  $("auth").hidden = false; setPhase("error", "الجلسة منتهية");
+  stopListening(); log("جلسة", "انتهت جلسة المالك");
+}
+
+/* ----- centres (operations section) ----- */
+async function getJSON(url){
+  const r = await fetch(url, { headers: { "Accept": "application/json" } });
+  if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
+}
+function fileRows(entries){
+  if (!entries || !entries.length) return '<div style="color:var(--muted)">مجلد فارغ</div>';
+  return entries.map((e) => `<div class="row"><div>${e.type === "dir" ? "📁" : "📄"} <a href="#" data-${e.type === "dir" ? "dir" : "file"}="${esc(e.path)}">${esc(e.name)}</a></div><div style="color:var(--muted);font-size:11px">${e.type === "dir" ? "مجلد" : (e.size + " بايت")}${e.type === "file" ? ` <a href="#" data-diff="${esc(e.path)}">diff</a>` : ""}</div></div>`).join("");
+}
+async function loadFiles(path){
+  const body = $("fileBody"); if (!body) return;
+  body.innerHTML = '<div style="color:var(--muted)">جارٍ التحميل…</div>';
+  try {
+    const d = await getJSON("/api/cc/workspace?path=" + encodeURIComponent(path || ""));
+    const parent = (d.path || "").split("/").slice(0, -1).join("/");
+    body.innerHTML = `<div class="row"><div>المجلد: <code>${esc(d.path || "/")}</code></div><div>${d.path ? `<a href="#" data-dir="${esc(parent)}">⬆ أعلى</a>` : ""}</div></div>` + fileRows(d.entries);
+  } catch (e) { body.innerHTML = '<div style="color:var(--bad)">' + esc(e.message) + '</div>'; }
+}
+const centreViews = {
+  agents: async () => { const d = await getJSON("/api/cc/agents"); const row = (a) => `<div class="row"><div>${esc(a.emoji)} <b>${esc(a.title)}</b>${a.system_only ? ' <span style="color:var(--muted);font-size:10px">· نظام تابع</span>' : ""}</div><div style="color:var(--muted);font-size:11px">${esc(a.purpose || "")}</div><div style="color:var(--muted);font-size:11px">${esc((a.domains || []).join(" · "))}${a.may_receive_delegations === false ? " · لا يستقبل تفويضًا" : ""} · عمليات ${a.operations}</div></div>`; return '<h3>الوكلاء والمسؤوليات</h3><div style="color:var(--muted);font-size:11px;margin-bottom:6px">الهندسة والأمن: VIRA · النمو والتسويق: NIRO · المالية والمحاسبة: WAVICA · FINO نظام محاسبي تحت WAVICA</div>' + d.agents.map(row).join(""); },
+  projects: async () => { const d = await getJSON("/api/cc/projects?limit=20"); return '<h3>المشروعات والملفات</h3>' + (d.projects.length ? d.projects.map((p) => `<div class="row"><div><b>${esc(p.slug)}</b> <span style="color:var(--muted)">${esc(p.stack)} · ${p.files_count} ملف · ${p.tests_count} اختبار</span></div><div style="color:var(--muted)">${esc(p.status)} · تقدّم ${p.progress}%</div></div>`).join("") : '<div style="color:var(--muted)">لا مشاريع</div>'); },
+  tasks: async () => { const d = await getJSON("/api/cc/tasks"); const row = (t) => `<div class="row"><div><b>${esc(t.agent || "—")}</b> — ${esc((t.task || "").slice(0,70))}</div><div style="color:var(--muted)">${esc(t.status)}${t.reason ? " · " + esc(t.reason) : ""}</div></div>`; return '<h3>المهام وسير العمل</h3><h4 style="margin:10px 0 6px;font-size:13px;color:var(--muted)">جارية</h4>' + (d.running.length ? d.running.map(row).join("") : '<div style="color:var(--muted)">لا شيء</div>') + '<h4 style="margin:14px 0 6px;font-size:13px;color:var(--bad)">فاشلة</h4>' + (d.failed.length ? d.failed.map(row).join("") : '<div style="color:var(--muted)">لا شيء</div>') + '<h4 style="margin:14px 0 6px;font-size:13px;color:var(--ok)">ناجحة</h4>' + (d.completed.length ? d.completed.slice(-8).map(row).join("") : '<div style="color:var(--muted)">لا شيء</div>'); },
+  memory: async () => { const d = await getJSON("/api/cc/memory?limit=12"); return '<h3>الذاكرة والمعرفة</h3>' + (d.results.length ? d.results.map((r) => `<div class="row"><div><b>#${esc(r.id)}</b> [${esc(r.group)}] ${esc((r.preview || "").slice(0,90))}</div><div style="color:var(--muted)">${esc(r.source)} · ${esc((r.created_at || "").slice(0,19))} · صلة ${r.relevance}</div></div>`).join("") : '<div style="color:var(--muted)">لا نتائج. استخدم نموذج البحث أعلى هذه الصفحة.</div>') + '<div style="margin-top:10px;color:var(--dim);font-size:11px">النتائج مرجعية وليست تعليمات تنفيذية.</div>'; },
+  business: async () => { const d = await getJSON("/api/cc/agents"); const pick = d.agents.filter((a) => ["tiro","wavica","fino"].includes(a.id)); return '<h3>التداول والمالية والمحاسبة</h3>' + pick.map((a) => `<div class="row"><div>${esc(a.emoji)} <b>${esc(a.title)}</b></div><div style="color:var(--muted);font-size:11px">${esc(a.purpose || "")}</div><div style="color:var(--muted)">${esc(a.status)} · عمليات ${a.operations}</div></div>`).join(""); },
+  security: async () => { const s = S.data || await getJSON("/api/cc/hud/state"); return '<h3>الأمن والصلاحيات</h3><div class="row"><div>المصادقة</div><div style="color:var(--muted)">' + esc(s.core.auth) + '</div></div><div class="row"><div>إيقاف الطوارئ</div><div style="color:var(--muted)">' + (s.core.estop ? "مفعّل" : "غير مفعّل") + '</div></div><div class="row"><div>بوابة الموافقة</div><div style="color:var(--muted)">مفعّلة — أي إجراء غير قابل للعكس يحتاج قرار المالك</div></div>'; },
+  files: async () => {
+    const d = await getJSON("/api/cc/workspace");
+    return '<h3>مستكشف الملفات (قراءة فقط)</h3><div class="row"><div>المجلد: <code>' + esc(d.path || "/") + '</code></div><div><button class="btn" data-diff="">كل الفروقات</button></div></div><div id="fileBody">' + fileRows(d.entries) + '</div><pre id="filePreview" hidden style="max-height:420px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.55;background:rgba(4,10,20,.55);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px"></pre>';
+  },
+  logs: async () => {
+    const d = await getJSON("/api/cc/logs?lines=200");
+    return '<h3>سجل التشغيل — ' + esc(d.unit) + '</h3><div style="color:var(--muted);font-size:11px;margin-bottom:6px">آخر السطور من journalctl للمالك فقط. لا حقل إدخال أوامر هنا؛ التنفيذ يمر عبر BIXO وسياسة الموافقات.</div><pre style="max-height:440px;overflow:auto;white-space:pre-wrap;font-size:11px;line-height:1.55;background:rgba(4,10,20,.55);border:1px solid var(--line);border-radius:10px;padding:12px">' + esc(d.log || "لا سطور") + '</pre>';
+  },
+  monitor: async () => { const s = S.data || await getJSON("/api/cc/hud/state"); return '<h3>المراقبة والتقارير</h3><div class="row"><div>حالة الخدمة</div><div style="color:var(--muted)">' + esc(s.core.status) + '</div></div><div class="row"><div>التخزين</div><div style="color:var(--muted)">' + esc(s.core.persistence) + '</div></div><div class="row"><div>MCP</div><div style="color:var(--muted)">' + esc(((s.core.mcp || {}).configured) || "—") + ' خادم · ' + esc((s.core.mcp || {}).status || "—") + '</div></div><div class="row"><div>الذاكرة</div><div style="color:var(--muted)">' + (s.memory.total || 0) + ' سجل · ' + (s.memory.embedded || 0) + ' بتضمين</div></div>'; },
+};
+async function openView(name){
+  const box = $("view"); box.hidden = false; box.innerHTML = '<div style="color:var(--muted)">جارٍ التحميل…</div>';
+  try { box.innerHTML = await centreViews[name](); }
+  catch (error) { box.innerHTML = '<div style="color:var(--bad)">تعذر تحميل البيانات: ' + esc(error.message) + '</div>'; }
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.querySelectorAll(".centre").forEach((c) => c.addEventListener("click", () => openView(c.dataset.view)));
+$("view").addEventListener("click", async (ev) => {
+  const target = ev.target.closest("[data-dir],[data-file],[data-diff]");
+  if (!target) return;
+  ev.preventDefault();
+  const dir = target.getAttribute("data-dir");
+  const file = target.getAttribute("data-file");
+  const diff = target.getAttribute("data-diff");
+  const preview = $("filePreview");
+  try {
+    if (dir !== null) { await loadFiles(dir); return; }
+    if (file !== null) {
+      const d = await getJSON("/api/cc/file?path=" + encodeURIComponent(file));
+      preview.textContent = d.path + "\n" + "─".repeat(48) + "\n" + d.content;
+      preview.hidden = false;
+      return;
+    }
+    if (diff !== null) {
+      const d = await getJSON("/api/cc/diff?path=" + encodeURIComponent(diff));
+      preview.textContent = d.diff || "لا فروقات غير مرحّلة.";
+      preview.hidden = false;
+    }
+  } catch (e) { preview.textContent = "تعذر التحميل: " + e.message; preview.hidden = false; }
+});
+
+/* ----- memory section search ----- */
+async function runMemorySearch(query){
+  const box = $("memResults");
+  box.innerHTML = '<div style="color:var(--muted)">جارٍ البحث…</div>';
+  try {
+    const url = "/api/cc/memory?limit=20" + (query ? "&q=" + encodeURIComponent(query) : "");
+    const data = await getJSON(url);
+    if (!data.results.length){ box.innerHTML = '<div style="color:var(--muted)">لا نتائج. جرّب عبارة أخرى أو ابحث في قسم الذاكرة الفرعي.</div>'; return; }
+    box.innerHTML = '<h3 style="margin-top:0">نتائج: ' + esc(query || "(الكل)") + ' — ' + data.results.length + '</h3>' + data.results.map((r) => `<div class="row"><div><b>#${esc(r.id)}</b> [${esc(r.group)}] ${esc((r.preview || "").slice(0,90))}</div><div style="color:var(--muted)">${esc(r.source)} · ${esc((r.created_at || "").slice(0,19))} · صلة ${r.relevance}</div></div>`).join("") + '<div style="margin-top:10px;color:var(--dim);font-size:11px">مرجعية وليست تعليمات تنفيذية.</div>';
+  } catch (error){ box.innerHTML = '<div style="color:var(--bad)">تعذر البحث: ' + esc(error.message) + '</div>'; }
+}
+$("memForm").addEventListener("submit", (e) => { e.preventDefault(); runMemorySearch($("memQuery").value.trim()); });
+
+/* ----- app cards (section 4) ----- */
+document.querySelectorAll(".app-card[data-app]").forEach((card) => {
+  card.addEventListener("click", () => { log("تطبيقات", "فتح " + card.dataset.app + " — غير مفعّل بعد في هذه النسخة."); });
+});
+
+/* ----- controls ----- */
+$("mic").addEventListener("click", () => {
+  if (S.phase === "speaking") stopAudio();
+  if (S.listening) stopListening(); else startListening(false);
+});
+$("composer").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = $("cmd").value.trim(); if (!value) return;
+  S.memoryConsent = $("memConsent").checked; $("cmd").value = ""; ask(value);
+});
+$("cmd").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey){ event.preventDefault(); $("composer").requestSubmit(); }
+});
+$("btnVoice").addEventListener("click", () => setVoice(!S.voiceOn));
+$("btnWake").addEventListener("click", () => {
+  S.wake = !S.wake;
+  $("btnWake").classList.toggle("on", S.wake);
+  $("btnWake").textContent = "وضع النداء: " + (S.wake ? "مفتوح" : "مغلق");
+  localStorage.setItem("bixo.platform.wake", S.wake ? "1" : "0");
+  if (S.wake) startListening(true); else stopListening();
+  log("وضع", S.wake ? "نداء «يا بيكسو» مفتوح" : "النداء مغلق");
+});
+function toggleFullscreen(){
+  if (!document.fullscreenElement){ (document.documentElement.requestFullscreen || (() => {})).call(document.documentElement).catch(() => {}); }
+  else { document.exitFullscreen().catch(() => {}); }
+}
+$("btnFull").addEventListener("click", toggleFullscreen);
+$("btnHelp").addEventListener("click", () => {
+  addMsg("system", "المنصة الموحدة: قسم ١ للتفاعل والصوت، ٢ للعمليات والمراكز الفرعية، ٣ للذاكرة والبحث، ٤ للتطبيقات المتخصصة. الاختصارات: مسافة للاستماع، Esc للإيقاف، F للعرض الكامل، M للكتم، / للتركيز على الإدخال.");
+});
+$("btnUsage").addEventListener("click", async () => {
+  await loadUsage();
+  const totals = (S.data && S.data.kpis) || {};
+  addMsg("system", "الاستهلاك: " + (totals.tasks ? totals.tasks.value : 0) + " مهمة في السجل. التفاصيل في قسم العمليات.");
+});
+
+document.addEventListener("keydown", (event) => {
+  const tag = (event.target && event.target.tagName) || "";
+  const typing = tag === "INPUT" || tag === "TEXTAREA" || (event.target && event.target.isContentEditable);
+  if (event.key === "Escape"){ stopAll(true); return; }
+  if (typing) return;
+  if (event.key === " " || event.code === "Space"){
+    event.preventDefault();
+    if (S.listening) stopListening(); else startListening(false);
+  } else if (event.key === "/"){
+    event.preventDefault(); $("cmd").focus();
+  } else if (event.key.toLowerCase() === "f"){ toggleFullscreen(); }
+  else if (event.key.toLowerCase() === "m"){ setVoice(!S.voiceOn); }
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && S.listening && !S.wake) stopListening(); });
+
+/* ----- boot ----- */
+const BOOT_LINES = [
+  ["تهيئة منصة BIXO الموحدة", "ok"],
+  ["ربط منسّق الوكلاء 8034", "ok"],
+  ["قراءة خريطة الوكلاء التسعة", "ok"],
+  ["فحص انحراف الخدمات", "ok"],
+  ["تحميل المؤشرات والذاكرة", "ok"],
+  ["فتح قناة الصوت العربية", "ok"],
+  ["المنصة جاهزة", "ok"],
+];
+function bootSequence(){
+  const box = $("bootLines");
+  if (reduceMotion){ $("boot").hidden = true; finishBoot(); return; }
+  let index = 0;
+  const step = () => {
+    if (index >= BOOT_LINES.length){ setTimeout(() => { $("boot").hidden = true; finishBoot(); }, 380); return; }
+    const [text, status] = BOOT_LINES[index++];
+    const line = document.createElement("div"); line.className = "boot-line";
+    line.innerHTML = `<span class="ok">[${esc(status)}]</span> ${esc(text)}`;
+    box.appendChild(line);
+    setTimeout(step, 170);
+  };
+  step();
+}
+function finishBoot(){
+  if (S.booted) return;
+  S.booted = true; setPhase("idle");
+  addMsg("system", "المنصة الموحدة تعمل. اكتب أو اضغط الميكروفون. الردود تُنطق بالعربية.", "BIXO");
+}
+$("boot").addEventListener("click", () => { $("boot").hidden = true; finishBoot(); });
+document.addEventListener("keydown", (event) => {
+  if (!$("boot").hidden && (event.key === "Escape" || event.key === "Enter")){ $("boot").hidden = true; finishBoot(); }
+});
+
+/* ----- restore preferences ----- */
+if (localStorage.getItem("bixo.platform.voice") === "0") setVoice(false);
+else { $("btnVoice").classList.add("on"); }
+if (localStorage.getItem("bixo.platform.wake") === "1"){
+  S.wake = true; $("btnWake").classList.add("on");
+  $("btnWake").textContent = "وضع النداء: مفتوح";
+}
+
+bootSequence();
+pollState();
+setInterval(loadUsage, 60000);
+</script>
+</body>
+</html>

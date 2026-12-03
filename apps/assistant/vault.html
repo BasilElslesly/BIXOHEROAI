@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIXO Vault</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--line:#27324a;--text:#e8eefc;--muted:#9aa8c4;--accent:#8ab4ff;--good:#4ade80;--bad:#fb7185;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2a4d 0%,var(--bg) 45%,#070b14 100%);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);background:rgba(11,16,32,.82);position:sticky;top:0;z-index:2;backdrop-filter:blur(10px)}
+h1{font-size:22px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+a.ghost{color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:22px 18px 50px;display:grid;gap:18px}
+.panel{background:linear-gradient(180deg,rgba(22,31,52,.96),rgba(15,22,39,.96));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 38px rgba(0,0,0,.22)}
+h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+form{display:grid;gap:10px}label{font-size:12px;color:var(--muted)}input,textarea{width:100%;margin-top:5px;background:#0b1324;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,180,255,.14)}textarea{min-height:74px;resize:vertical}
+button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#081225}button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}button.danger{background:transparent;color:var(--bad);border:1px solid rgba(251,113,133,.4)}button:disabled{opacity:.55;cursor:progress}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.entry{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;background:rgba(9,15,28,.62)}
+.entry-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.entry-title{font-weight:800}.entry-url{color:var(--accent);font-size:12px;word-break:break-all}.entry-user{color:var(--muted);font-size:13px;word-break:break-all}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:12px;padding:8px 11px}
+.secrets{margin-top:6px;border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:6px}.secrets code{background:#070d19;border:1px solid var(--line);border-radius:8px;padding:8px;word-break:break-all;font-size:12px;color:var(--good)}
+#status{min-height:20px;font-size:12px;color:var(--muted)}#status.ok{color:var(--good)}#status.err{color:var(--bad)}
+#empty{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div><h1>BIXO Vault</h1><div class="sub">خزنة المالك — بيانات الدخول مشفرة</div></div><a class="ghost" href="/">رجوع للمحادثة</a></header>
+<main>
+<section class="panel">
+<h2>إضافة حساب</h2>
+<div class="muted">اكتب البريد والباسورد. يتم تشفيرهما على الخادم بمفتاح خارج قاعدة البيانات. لا يتم إرسالهما لأي وكيل أو نموذج.</div>
+<form id="vaultForm" autocomplete="off">
+<div class="row"><label>اسم الحساب / الموقع<input id="label" maxlength="120" required placeholder="مثال: بريد العمل"></label><label>رابط تسجيل الدخول<input id="site_url" type="url" maxlength="500" required placeholder="https://example.com/login"></label></div>
+<div class="row"><label>البريد الإلكتروني<input id="username" type="text" maxlength="320" required autocomplete="username" placeholder="you@example.com"></label><label>كلمة المرور<input id="password" type="password" maxlength="4096" required autocomplete="new-password"></label></div>
+<label>ملاحظات (اختياري)<textarea id="notes" maxlength="2000" placeholder="اسم المستخدم، ملاحظة أمان، أو خطوة إضافية"></textarea></label>
+<div class="actions"><button id="save" type="submit">حفظ في الخزنة</button><button id="clear" class="secondary" type="button">تفريغ</button></div>
+<div id="status" role="status"></div>
+</form>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">الحسابات المحفوظة</h2><button id="refresh" class="secondary" type="button">تحديث</button></div>
+<div id="list" style="display:grid;gap:10px;margin-top:14px"><div id="empty">جاري التحميل...</div></div>
+</section>
+<section class="panel"><h2>حدود الأمان</h2><div class="muted">• الخزنة مرئية لحساب المالك فقط.<br>• عرض أو نسخ الباسورد يُسجل في تدقيق الخزنة بدون تسجيل القيمة.<br>• زر «فتح الموقع» يفتح صفحة الدخول؛ زر «فتح ونسخ الباسورد» يفتحها وينسخ كلمة المرور؛ لا يتم إرسال نموذج الدخول تلقائيًا.<br>• أي شخص يملك جلسة المالك يستطيع فتح الخزنة؛ سجّل الخروج بعد الاستخدام.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v);
+function setStatus(text,kind){const el=$('status');el.textContent=text;el.className=kind||''}
+async function api(path,options){const r=await fetch(path,{credentials:'same-origin',...options});if(r.status===401){location.href='/';throw Error('انتهت الجلسة')}return r}
+async function load(){const list=$('list');list.innerHTML='<div id="empty">جاري التحميل...</div>';try{const r=await api('/api/vault/entries');const x=await r.json();if(!r.ok)throw Error(x.detail||'تعذر تحميل الخزنة');render(x.items||[])}catch(e){list.innerHTML='';const d=document.createElement('div');d.id='empty';d.textContent='تعذر تحميل الخزنة: '+e.message;list.append(d)}}
+function render(items){const list=$('list');list.replaceChildren();if(!items.length){const d=document.createElement('div');d.id='empty';d.textContent='لا توجد حسابات محفوظة بعد. أضف أول حساب من النموذج.';list.append(d);return}for(const item of items){list.append(card(item))}}
+function card(item){const wrap=document.createElement('div');wrap.className='entry';const head=document.createElement('div');head.className='entry-head';const info=document.createElement('div');const title=document.createElement('div');title.className='entry-title';title.textContent=esc(item.label);const url=document.createElement('a');url.className='entry-url';url.href=esc(item.site_url);url.target='_blank';url.rel='noopener noreferrer';url.textContent=esc(item.site_url);const user=document.createElement('div');user.className='entry-user';user.textContent='البريد: '+esc(item.username);info.append(title,url,user);head.append(info);wrap.append(head);
+const actions=document.createElement('div');actions.className='actions';const reveal=document.createElement('button');reveal.type='button';reveal.textContent='عرض البيانات';reveal.onclick=()=>showSecret(item,wrap,reveal);const open=document.createElement('button');open.type='button';open.className='secondary';open.textContent='فتح الموقع';open.onclick=()=>window.open(item.site_url,'_blank','noopener,noreferrer');const quick=document.createElement('button');quick.type='button';quick.className='secondary';quick.textContent='فتح ونسخ الباسورد';quick.onclick=()=>quickLogin(item);actions.append(reveal,open,quick);wrap.append(actions);return wrap}
+async function getSecret(item){const r=await api('/api/vault/entries/'+encodeURIComponent(item.id)+'/reveal',{method:'POST',headers:{'X-BIXO-Vault':'1'}});const x=await r.json();if(!r.ok)throw Error(x.detail||'تعذر فتح البيانات');return x}
+async function quickLogin(item){window.open(item.site_url,'_blank','noopener,noreferrer');setStatus('جاري تجهيز الباسورد...','');try{const x=await getSecret(item);await copy(x.password,'تم نسخ الباسورد؛ الصقه في صفحة الدخول.')}catch(e){setStatus(e.message,'err')}}
+async function showSecret(item,wrap,button){button.disabled=true;try{const x=await getSecret(item);let box=wrap.querySelector('.secrets');if(!box){box=document.createElement('div');box.className='secrets';const u=document.createElement('code');u.textContent='البريد: '+x.username;const p=document.createElement('code');p.textContent='الباسورد: '+x.password;box.append(u,p);wrap.append(box);const row=document.createElement('div');row.className='actions';const copyU=document.createElement('button');copyU.type='button';copyU.className='secondary';copyU.textContent='نسخ البريد';copyU.onclick=()=>copy(x.username,'تم نسخ البريد');const copyP=document.createElement('button');copyP.type='button';copyP.className='secondary';copyP.textContent='نسخ الباسورد';copyP.onclick=()=>copy(x.password,'تم نسخ الباسورد');const hide=document.createElement('button');hide.type='button';hide.className='danger';hide.textContent='إخفاء';hide.onclick=()=>{box.remove();row.remove();button.disabled=false};row.append(copyU,copyP,hide);wrap.append(row);button.textContent='إخفاء البيانات';button.onclick=()=>{box.remove();row.remove();button.textContent='عرض البيانات';button.onclick=()=>showSecret(item,wrap,button);button.disabled=false};setTimeout(()=>{if(box.isConnected){box.remove();row.remove();button.textContent='عرض البيانات';button.onclick=()=>showSecret(item,wrap,button);button.disabled=false}},30000)}}catch(e){setStatus(e.message,'err')}finally{button.disabled=false}}
+async function copy(value,message){try{await navigator.clipboard.writeText(value);setStatus(message,'ok')}catch(e){setStatus('تعذر النسخ؛ حدد النص وانسخه يدويًا.','err')}}
+$('vaultForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('save');btn.disabled=true;setStatus('جاري الحفظ...');const payload={label:$('label').value,site_url:$('site_url').value,username:$('username').value,password:$('password').value,notes:$('notes').value};try{const r=await api('/api/vault/entries',{method:'POST',headers:{'Content-Type':'application/json','X-BIXO-Vault':'1'},body:JSON.stringify(payload)});const x=await r.json();if(!r.ok)throw Error(x.detail||'تعذر الحفظ');$('vaultForm').reset();setStatus('تم حفظ الحساب في الخزنة.','ok');await load()}catch(e){setStatus(e.message,'err')}finally{btn.disabled=false}});
+$('clear').onclick=()=>{$('vaultForm').reset();setStatus('')};$('refresh').onclick=load;
+(async()=>{try{const r=await fetch('/api/session');const x=await r.json();if(!x.authenticated||x.role!=='owner'){location.href='/';return}await load()}catch(e){setStatus('تعذر التحقق من الجلسة.','err')}})();
+</script>
+</body>
+</html>

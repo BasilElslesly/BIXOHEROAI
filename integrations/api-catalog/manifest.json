@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "generated_for": "BIXO Hero AI",
+  "integrations": [
+    {
+      "id": "wikipedia",
+      "category": "knowledge",
+      "auth": "none",
+      "docs": "https://www.mediawiki.org/wiki/API:Main_page",
+      "sdk": "wikipedia-api",
+      "status": "public_api_docs_verified",
+      "notes": "موسوعة عامة؛ راعِ الإسناد وسياسة الاستخدام."
+    },
+    {
+      "id": "arxiv",
+      "category": "research",
+      "auth": "none",
+      "docs": "https://info.arxiv.org/help/api/index.html",
+      "sdk": "arxiv",
+      "status": "public_api_docs_verified",
+      "notes": "بحث في الأوراق العلمية؛ ليس مصدرًا وحيدًا للتحقق."
+    },
+    {
+      "id": "tavily",
+      "category": "web_search",
+      "auth": "api_key",
+      "docs": "https://docs.tavily.com/",
+      "sdk": "tavily-python",
+      "env": [
+        "TAVILY_API_KEY"
+      ],
+      "status": "requires_account_and_key"
+    },
+    {
+      "id": "github",
+      "category": "developer_research",
+      "auth": "optional_token",
+      "docs": "https://docs.github.com/en/rest",
+      "sdk": "PyGithub",
+      "env": [
+        "GITHUB_TOKEN"
+      ],
+      "status": "public_api_docs_verified"
+    },
+    {
+      "id": "huggingface",
+      "category": "models",
+      "auth": "optional_token",
+      "docs": "https://huggingface.co/docs/hub/en/api",
+      "sdk": "huggingface-hub",
+      "env": [
+        "HF_TOKEN"
+      ],
+      "status": "public_api_docs_verified"
+    },
+    {
+      "id": "openrouter",
+      "category": "llm",
+      "auth": "api_key",
+      "docs": "https://openrouter.ai/docs",
+      "sdk": "openai",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "status": "requires_account_and_key",
+      "notes": "واجهة متوافقة مع OpenAI؛ راقب تسعير كل نموذج وحدوده."
+    },
+    {
+      "id": "google_gemini",
+      "category": "llm",
+      "auth": "api_key",
+      "docs": "https://ai.google.dev/gemini-api/docs",
+      "sdk": "google-genai",
+      "env": [
+        "GEMINI_API_KEY"
+      ],
+      "status": "requires_account_and_key"
+    },
+    {
+      "id": "egx_official",
+      "category": "egyptian_market",
+      "auth": "varies",
+      "docs": "https://www.egx.com.eg/",
+      "sdk": null,
+      "env": [],
+      "status": "official_site_reference_only",
+      "notes": "لا تفترض وجود API عامة. يلزم التحقق من شروط الوصول أو التعاقد مع مزود بيانات مرخص."
+    },
+    {
+      "id": "licensed_egx_vendor",
+      "category": "egyptian_market",
+      "auth": "vendor_credentials",
+      "docs": null,
+      "sdk": null,
+      "env": [
+        "EGX_DATA_BASE_URL",
+        "EGX_DATA_API_KEY"
+      ],
+      "status": "vendor_selection_required",
+      "notes": "املأ بعد اختيار مزود مرخص وتأكيد تغطية الأسعار اللحظية/المؤجلة والإفصاحات."
+    }
+  ],
+  "security": {
+    "secrets_in_git": false,
+    "live_trading_enabled": false,
+    "install_scope": "project-venv-only"
+  }
+}

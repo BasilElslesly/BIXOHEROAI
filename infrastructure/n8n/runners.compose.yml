@@ -1,0 +1,15 @@
+services:
+  n8n-runners:
+    image: n8nio/runners:2.48.4
+    container_name: bixoheroai-n8n-runners
+    network_mode: host
+    env_file:
+      - /home/basil/Private/Credentials/n8n-runners.env
+    environment:
+      N8N_RUNNERS_TASK_BROKER_URI: http://127.0.0.1:5679
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g

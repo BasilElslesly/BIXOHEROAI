@@ -1,0 +1,1962 @@
+{
+  "schema_version": 1,
+  "host": "Fedora Linux",
+  "description": "Canonical inventory and ownership map for all BIXO skills. Full procedures remain in their SKILL.md files; this catalog controls ownership, provenance and activation status.",
+  "counts": {
+    "hermes_total": 181,
+    "hermes_core": 40,
+    "hermes_optional": 141,
+    "hermes_active": 181,
+    "learned": 6,
+    "local": 6,
+    "active_total": 192,
+    "registered_total": 193,
+    "local_blocked": 1,
+    "usable_total": 192
+  },
+  "skills": [
+    {
+      "name": "1password",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/1password/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "3-statement-model",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/3-statement-model/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "accelerate",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/accelerate/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "actual-setup",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/devops/actual-setup/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "adversarial-ux-test",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/dogfood/adversarial-ux-test/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "agent-merge-conflict-arbiter",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/agent-merge-conflict-arbiter/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "agentmail",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/email/agentmail/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ai-presenter-video",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/ai-presenter-video/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "anatomy",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/anatomy/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "antigravity-cli",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "archify",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/creative/archify/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "architecture-diagram",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/architecture-diagram/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "arxiv",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/skills/research/arxiv/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ascii-art",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/ascii-art/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ascii-video",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/ascii-video/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ast-grep",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/ast-grep/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "audio-tts",
+      "source": "local",
+      "owner": "diva",
+      "path": "skills/audio-tts/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "auteur",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/auteur/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "baoyu-article-illustrator",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/baoyu-article-illustrator/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "baoyu-comic",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/baoyu-comic/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "baoyu-infographic",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/baoyu-infographic/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "bioinformatics",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/bioinformatics/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "bixo-systemd-service-convention",
+      "source": "learned",
+      "owner": "niro",
+      "path": "data/skills/learned/niro/bixo-systemd-service-convention/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience_review",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "bixo-tool-registration-convention",
+      "source": "learned",
+      "owner": "bixo",
+      "path": "data/skills/learned/bixo/bixo-tool-registration-convention/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "blackbox",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/blackbox/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "blocked-page-recovery",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/skills/web/blocked-page-recovery/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "blogwatcher",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/blogwatcher/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "box",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/box/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "brag",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/brag/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "brag-slim",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/brag-slim/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "canvas",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/productivity/canvas/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "chroma",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/chroma/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "claude-code",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/autonomous-ai-agents/claude-code/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "claude-design",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/claude-design/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "cloudflare-temporary-deploy",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/web-development/cloudflare-temporary-deploy/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "code-wiki",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/code-wiki/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "codebase-inspection",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/software-development/codebase-inspection/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "codex",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/autonomous-ai-agents/codex/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "comfyui",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/comfyui/SKILL.md",
+      "platform": "[macos, linux, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "competitor-news-monitor",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/skills/research/competitor-news-monitor/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "comps-analysis",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/comps-analysis/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "computer-use",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/autonomous-ai-agents/computer-use/SKILL.md",
+      "platform": "[macos, windows, linux]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "concept-diagrams",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/concept-diagrams/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "creative-ideation",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/creative-ideation/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "darwinian-evolver",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/research/darwinian-evolver/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "dcf-model",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/dcf-model/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "decision-questionnaire",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/decision-questionnaire/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "design-md",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/design-md/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "docker-management",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/devops/docker-management/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "document-to-action-items",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/skills/productivity/document-to-action-items/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "dogfood",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/software-development/dogfood/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "domain-intel",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/domain-intel/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "draw-your-font",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/draw-your-font/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "dream-loop",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/dream-loop/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "drug-discovery",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/drug-discovery/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "dynamic-workflow",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/dynamic-workflow/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "egx-thndr-analysis",
+      "source": "local",
+      "owner": "tiro",
+      "path": "skills/egx-thndr-analysis/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "blocked_external_mcp",
+      "host_compatible": true,
+      "dependency": "Investment MCP is not present in the active BIXO MCP configuration; enable after owner identifies the exact server."
+    },
+    {
+      "name": "email-inbox-triage",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/email/email-inbox-triage/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "evm",
+      "source": "hermes",
+      "owner": "tiro",
+      "path": "vendor/hermes-agent/optional-skills/blockchain/evm/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "excalidraw",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/excalidraw/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "excel-author",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/excel-author/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "faiss",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/faiss/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "fastmcp",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/mcp/fastmcp/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ffmpeg-automation",
+      "source": "local",
+      "owner": "diva",
+      "path": "skills/ffmpeg-automation/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "fitness-nutrition",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/health/fitness-nutrition/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "flash-attention",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/flash-attention/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "gif-search",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/media/gif-search/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "github",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/software-development/github/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "gitnexus-explorer",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/gitnexus-explorer/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "godmode",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/godmode/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "google-workspace",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/google-workspace/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "grill-me",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/software-development/grill-me/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "grok",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/grok/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "grounded-citations",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/skills/research/grounded-citations/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "har-derived-api-client",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/web-development/har-derived-api-client/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "heartmula",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/heartmula/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "here-now",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/here-now/SKILL.md",
+      "platform": "[macos, linux]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "hermes-agent",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "hermes-agent-skill-authoring",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/software-development/hermes-agent-skill-authoring/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "hermes-s6-container-supervision",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/devops/hermes-s6-container-supervision/SKILL.md",
+      "platform": "[linux]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "himalaya",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/email/himalaya/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "humanizer",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/humanizer/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "hyperframes",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/hyperframes/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "hyperliquid",
+      "source": "hermes",
+      "owner": "tiro",
+      "path": "vendor/hermes-agent/optional-skills/blockchain/hyperliquid/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "impeccable",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/impeccable/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "inference-sh-cli",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/devops/inference-sh-cli/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "inspecting-hermes-desktop-dom",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/inspecting-hermes-desktop-dom/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "ip-as-logo",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/ip-as-logo/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "jupyter-notebook",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/data-science/jupyter-notebook/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "kanban-video-orchestrator",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/kanban-video-orchestrator/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "lambda-labs",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/lambda-labs/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "lbo-model",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/lbo-model/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "live-dashboard",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/live-dashboard/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "llm-wiki",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/llm-wiki/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "manim-video",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/manim-video/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "maps",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/maps/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "mcp-oauth-remote-gateway",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mcp/mcp-oauth-remote-gateway/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "mcporter",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mcp/mcporter/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "meeting-action-items",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/meeting-action-items/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "meme-generation",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/meme-generation/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "memento-flashcards",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/memento-flashcards/SKILL.md",
+      "platform": "[macos, linux]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "merger-model",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/finance/merger-model/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "microsoft-office",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/microsoft-office/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "minecraft-modpack-server",
+      "source": "hermes",
+      "owner": "unassigned",
+      "path": "vendor/hermes-agent/optional-skills/gaming/minecraft-modpack-server/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "modal",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/modal/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "mono-color",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/mono-color/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "nemo-curator",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/nemo-curator/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "neuroskill-bci",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/health/neuroskill-bci/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "node-inspect-debugger",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/node-inspect-debugger/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "obliteratus",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/obliteratus/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "obsidian",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/note-taking/obsidian/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "one-three-one-rule",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/communication/one-three-one-rule/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "opencode",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/opencode/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "openhands",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/autonomous-ai-agents/openhands/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "openhue",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/smart-home/openhue/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "osint-investigation",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/osint-investigation/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "oss-forensics",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/oss-forensics/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "p5js",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/p5js/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "page-agent",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/web-development/page-agent/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "parallel-cli",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/parallel-cli/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pdf",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/pdf/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "peft",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/peft/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pinggy-tunnel",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/devops/pinggy-tunnel/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pixel-art",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/pixel-art/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pokemon-player",
+      "source": "hermes",
+      "owner": "unassigned",
+      "path": "vendor/hermes-agent/optional-skills/gaming/pokemon-player/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "polymarket",
+      "source": "hermes",
+      "owner": "tiro",
+      "path": "vendor/hermes-agent/optional-skills/finance/polymarket/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "popular-web-designs",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/popular-web-designs/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pptx-author",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/finance/pptx-author/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pr-lens",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/software-development/pr-lens/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pretext",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/pretext/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "product-price-monitor",
+      "source": "hermes",
+      "owner": "wavica",
+      "path": "vendor/hermes-agent/skills/productivity/product-price-monitor/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "property-listings",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/property-listings/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "publish-site",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/web-development/publish-site/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "python-debugpy",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/python-debugpy/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pytorch-fsdp",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/pytorch-fsdp/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/pytorch-lightning/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "qmd",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/qmd/SKILL.md",
+      "platform": "[macos, linux]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "reddit-reading",
+      "source": "hermes",
+      "owner": "wavica",
+      "path": "vendor/hermes-agent/optional-skills/social-media/reddit-reading/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "requesting-code-review",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/skills/software-development/requesting-code-review/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "research-paper-writing",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/research-paper-writing/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "rest-graphql-debug",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/software-development/rest-graphql-debug/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "rss-feeds",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/rss-feeds/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "rss-news-aggregator",
+      "source": "local",
+      "owner": "sira",
+      "path": "skills/rss-news-aggregator/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "saelens",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/saelens/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "scrapling",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/research/scrapling/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "scrollcraft",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/web-development/scrollcraft/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "sdlc-review",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/devops/sdlc-review/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "semantic-memory",
+      "source": "local",
+      "owner": "basillio",
+      "path": "skills/semantic-memory/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "setup-wizard-generator",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/devops/setup-wizard-generator/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "sherlock",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/sherlock/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "shop",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/shop/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "simple-english",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/creative/simple-english/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "simplify-code",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/skills/software-development/simplify-code/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "simpo",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/simpo/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "sira-reference-data-layout",
+      "source": "learned",
+      "owner": "sira",
+      "path": "data/skills/learned/sira/sira-reference-data-layout/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "siyuan",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/siyuan/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "sketch",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/sketch/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "slime",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/slime/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "social-media-content-calendar",
+      "source": "hermes",
+      "owner": "wavica",
+      "path": "vendor/hermes-agent/optional-skills/creative/social-media-content-calendar/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "solana",
+      "source": "hermes",
+      "owner": "tiro",
+      "path": "vendor/hermes-agent/optional-skills/blockchain/solana/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "songsee",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/media/songsee/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "songwriting-and-ai-music",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/skills/creative/songwriting-and-ai-music/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "spike",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/skills/software-development/spike/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "stocks",
+      "source": "hermes",
+      "owner": "tiro",
+      "path": "vendor/hermes-agent/optional-skills/finance/stocks/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "stripe-link-cli",
+      "source": "hermes",
+      "owner": "fino",
+      "path": "vendor/hermes-agent/optional-skills/payments/stripe-link-cli/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "stripe-projects",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/payments/stripe-projects/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "subagent-driven-development",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/software-development/subagent-driven-development/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "system-atlas",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/creative/system-atlas/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "systematic-debugging",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/software-development/systematic-debugging/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "teams-meeting-pipeline",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/teams-meeting-pipeline/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "telephony",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/optional-skills/productivity/telephony/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "tensorrt-llm",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/tensorrt-llm/SKILL.md",
+      "platform": "[linux]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "test-driven-development",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/skills/software-development/test-driven-development/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "tiro-trade-journal-fields",
+      "source": "learned",
+      "owner": "tiro",
+      "path": "data/skills/learned/tiro/tiro-trade-journal-fields/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "tldraw-offline",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/tldraw-offline/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "torchtitan",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/torchtitan/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "unbroker",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/unbroker/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "unreal-mcp",
+      "source": "hermes",
+      "owner": "diva",
+      "path": "vendor/hermes-agent/optional-skills/creative/unreal-mcp/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "vira-premerge-security-review-convention",
+      "source": "learned",
+      "owner": "vira",
+      "path": "data/skills/learned/vira/vira-premerge-security-review-convention/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience_review",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "watchers",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/optional-skills/devops/watchers/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "wavica-campaign-plan-file",
+      "source": "learned",
+      "owner": "wavica",
+      "path": "data/skills/learned/wavica/wavica-campaign-plan-file/SKILL.md",
+      "platform": "cross-platform",
+      "origin": "experience",
+      "status": "active",
+      "host_compatible": true,
+      "internet_source_verified": false,
+      "sira_web_research_origin_verified": false
+    },
+    {
+      "name": "web-pentest",
+      "source": "hermes",
+      "owner": "vira",
+      "path": "vendor/hermes-agent/optional-skills/security/web-pentest/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "weekly-review-planning",
+      "source": "hermes",
+      "owner": "basillio",
+      "path": "vendor/hermes-agent/skills/productivity/weekly-review-planning/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "writing-style",
+      "source": "local",
+      "owner": "diva",
+      "path": "skills/writing-style/SKILL.md",
+      "platform": "Fedora-compatible; dependencies verified separately",
+      "origin": "owner_authored",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "xurl",
+      "source": "hermes",
+      "owner": "wavica",
+      "path": "vendor/hermes-agent/skills/social-media/xurl/SKILL.md",
+      "platform": "[linux, macos]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "youtube-content",
+      "source": "hermes",
+      "owner": "sira",
+      "path": "vendor/hermes-agent/skills/media/youtube-content/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_vendor",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "axolotl",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/training/axolotl/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "unsloth",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/training/unsloth/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "dspy",
+      "source": "hermes",
+      "owner": "bixo",
+      "path": "vendor/hermes-agent/optional-skills/mlops/research/dspy/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "segment-anything-model",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/models/segment-anything-model/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "llama-cpp",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/inference/llama-cpp/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "serving-llms-vllm",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/inference/serving-llms-vllm/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    },
+    {
+      "name": "evaluating-llms-harness",
+      "source": "hermes",
+      "owner": "niro",
+      "path": "vendor/hermes-agent/optional-skills/mlops/evaluation/evaluating-llms-harness/SKILL.md",
+      "platform": "[linux, macos, windows]",
+      "origin": "hermes_optional",
+      "status": "active",
+      "host_compatible": true
+    }
+  ]
+}

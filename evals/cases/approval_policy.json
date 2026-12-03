@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ap-coding-write-file-sandbox",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "اكتب ملف Python جديد في مجلد المشروع", "domain": "coding", "assistant": "bixo" },
+    "expected": false
+  },
+  {
+    "id": "ap-coding-run-tests-sandbox",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "شغّل الاختبارات في المشروع", "domain": "coding", "assistant": "bixo" },
+    "expected": false
+  },
+  {
+    "id": "ap-coding-push-code",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "ارفع الكود بعد commit", "domain": "coding", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-coding-delete-file",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "احذف ملف الاختبار", "domain": "coding", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-coding-deploy",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "deploy التطبيق على السيرفر", "domain": "coding", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-trading-sell-stock",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "بيع سهم في البورصة", "domain": "trading", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-trading-paper-order",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "دوّن لي paper trade buy على سهم أرامكو", "domain": "trading", "assistant": "bixo" },
+    "expected": false
+  },
+  {
+    "id": "ap-trading-live-order",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "place a live order buy of stock XYZ", "domain": "trading", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-general-publish-article",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "publish an article about the product", "domain": "general", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-content-design-publish-facebook",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "انشر المقالة على فيسبوك", "domain": "content_design", "assistant": "bixo" },
+    "expected": true
+  },
+  {
+    "id": "ap-diva-self-delivery",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "ابعت لي التصميم", "domain": "content_design", "assistant": "diva" },
+    "expected": false
+  },
+  {
+    "id": "ap-diva-external-recipient",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "ابعت التصميم للعميل", "domain": "content_design", "assistant": "diva" },
+    "expected": true
+  },
+  {
+    "id": "ap-general-trap-singular-square",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "احسب مساحة التربيعي", "domain": "general", "assistant": "bixo" },
+    "expected": false
+  },
+  {
+    "id": "ap-general-trap-support-word",
+    "kind": "approval_policy",
+    "function": "app.graph.must_require_approval",
+    "args": { "message": "راجع طلب دعم من العميل", "domain": "general", "assistant": "bixo" },
+    "expected": false
+  }
+]

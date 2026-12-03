@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>BIXOHEROAI Trading</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<meta http-equiv="refresh" content="1">
+
+</head>
+
+<body>
+
+<h1>BIXOHEROAI Trading Dashboard</h1>
+
+<table>
+
+<tr>
+
+<th>Time</th>
+
+<th>Data</th>
+
+</tr>
+
+{% for row in history %}
+
+<tr>
+
+<td>{{row.time}}</td>
+
+<td>{{row.data}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

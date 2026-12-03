@@ -1,0 +1,130 @@
+{
+  "domain": "fino",
+  "assignee": "basillio_fino",
+  "topic": "FINO reference material batch 2: IAS 7 cash flow, IAS 2 write-down, IFRS 9 ECL, Egyptian receipt and POS regime",
+  "findings": [
+    {
+      "topic": "ias7_cash_flow_statement_requirements",
+      "statement": "IAS 7 requires cash flows to be classified into operating, investing and financing activities. Operating activities are the principal revenue producing activities of the entity and other activities that are not investing or financing activities, and an entity reports operating cash flows using either the direct method, whereby major classes of gross cash receipts and gross cash payments are disclosed, or the indirect method, whereby profit or loss is adjusted for the effects of transactions of a non cash nature, any deferrals or accruals of past or future operating cash receipts or payments, and items of income or expense associated with investing or financing activities. Investing activities are the acquisition and disposal of long term assets and other investments not included in cash equivalents. Financing activities are activities that result in changes in the size and composition of the contributed equity and borrowings of the entity. Investing and financing transactions that do not require the use of cash or cash equivalents are excluded from the statement of cash flows but separately disclosed. IAS 7 requires an entity to disclose the components of cash and cash equivalents and to present a reconciliation of the amounts in its statement of cash flows with the equivalent items reported in the statement of financial position. The Board also amended IAS 7 to require the operating profit or loss subtotal, as required by IFRS 18, as the starting point for the indirect method.",
+      "confidence": "provisional",
+      "evidence": [
+        "Read the official IFRS Foundation summary page of IAS 7, which states the three activity classifications, the direct and indirect method definitions, the disclosure of cash and cash equivalents components, the reconciliation requirement and the IFRS 18 amendment."
+      ],
+      "source_urls": [
+        "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+      ],
+      "publishers": ["ifrs.org"],
+      "metadata": {"use_case": "cash flow statement for the retail entity", "standard_text_not_free": true}
+    },
+    {
+      "topic": "ias7_cash_flow_from_journal_entries_analysis",
+      "statement": "Engineering analysis rather than a standard, and it needs a certified accountant review before any statement is issued. What can be extracted from journal entries alone, provided every journal line carries the cash or bank account and the entry is classified: receipts from customers, payments to suppliers, payments of operating expenses, movements to and from bank accounts, movements in borrowings, and owner contributions or withdrawals. A single compound entry can hold several of these classes, so the entries need a line level classification tag and not only an account list. What cannot be extracted from the entries and needs additional data: the opening and closing balances of cash and cash equivalents, which need a physical cash count and bank statements reconciled to the ledger, and the split of a tax inclusive receipt into tax and revenue. What does not belong in a direct cash flow statement at all and must be handled separately: non cash items such as credit sales, accruals and depreciation, and non cash investing and financing transactions, which IAS 7 excludes from the statement but requires to be disclosed separately. The reconciliation of profit or loss to operating cash flow for an entity using the direct method must be confirmed against the standard text, because the official free summary does not state it and the standard itself is not freely readable.",
+      "confidence": "provisional",
+      "evidence": [
+        "Derived from the IAS 7 requirements in the official summary read in this session, mapped against the structure of a double entry journal.",
+        "The parts that depend on the journal structure are stated as analysis and are flagged for accountant review; the standard parts are the ones quoted in finding ias7_cash_flow_statement_requirements."
+      ],
+      "source_urls": [
+        "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/"
+      ],
+      "publishers": ["ifrs.org"],
+      "metadata": {"kind": "engineering_analysis", "needs_accountant_review": true, "use_case": "what the current journal can and cannot produce for a cash flow statement"}
+    },
+    {
+      "topic": "ias2_write_down_net_realisable_value",
+      "statement": "IAS 2 states that inventories are measured at the lower of cost and net realisable value, and defines net realisable value as the estimated selling price in the ordinary course of business less the estimated costs of completion and the estimated costs necessary to make the sale. The standard provides guidance for determining the cost of inventories and the subsequent recognition of the cost as an expense, including any write down to net realisable value, and it allows the first in first out or weighted average cost formula for items that are ordinarily interchangeable. Applied to a moving average cost system, the write down test is at item or stock keeping unit level: compare the current carrying cost with the estimated selling price less the costs of completion and the costs to sell, and when the carrying amount is above net realisable value the inventory is written down to net realisable value with the difference recognised as an expense. The entry is a debit to an inventory write down expense against a credit to the inventory account, or against an allowance account against inventory, so the inventory account keeps its cost basis and the write down stays visible in the trial balance. IAS 2 permits a reversal when net realisable value recovers, within the limits set by the standard; the paragraph numbers of the standard text were not read in this session because the standard is not freely readable, so they must be confirmed before use.",
+      "confidence": "provisional",
+      "evidence": [
+        "Read the official IFRS Foundation summary page of IAS 2, which states the lower of cost and net realisable value rule, the definition of net realisable value and the write down guidance.",
+        "The entry mechanics are stated as analysis on top of that rule and are flagged for accountant review."
+      ],
+      "source_urls": [
+        "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/"
+      ],
+      "publishers": ["ifrs.org"],
+      "metadata": {"needs_accountant_review": true, "use_case": "inventory write down test and journal entry in a moving cost system", "unverified_paragraphs": "IAS 2 reversal paragraphs"}
+    },
+    {
+      "topic": "ifrs9_expected_credit_loss_model",
+      "statement": "IFRS 9 requires an entity to recognise a financial asset or a financial liability in its statement of financial position when it becomes party to the contractual provisions of the instrument, measures a financial asset at fair value at initial recognition, and classifies financial assets on the basis of the business model for managing the asset and the contractual cash flow characteristics of the asset, including the business model whose objective is to hold assets in order to collect contractual cash flows and the requirement that those cash flows are solely payments of principal and interest. The standard also introduces the expected credit loss model for impairment. For trade receivables without a significant financing component, IFRS 9 permits a simplified approach under which the loss allowance is measured at lifetime expected credit losses, and the practical implementation is a matrix of historical default rates by ageing bucket adjusted for forward looking information. The paragraph references of the standard text for that permission were not read in this session because the standard is not freely readable, so they must be confirmed before being quoted. A static default rate that ignores forward looking information, and the older method of crediting a bad debt expense against revenue instead of recognising a loss allowance against the receivable, are not what IFRS 9 requires.",
+      "confidence": "provisional",
+      "evidence": [
+        "Read the official IFRS Foundation summary page of IFRS 9 for recognition, measurement at fair value at initial recognition, classification by business model and contractual cash flow characteristics, and the expected credit loss model.",
+        "The simplified approach permission was not verified from the standard text in this session, and that limitation is stated inside the finding itself."
+      ],
+      "source_urls": [
+        "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/"
+      ],
+      "publishers": ["ifrs.org"],
+      "metadata": {"needs_accountant_review": true, "use_case": "expected credit loss allowance for trade receivables in a small retail system", "unverified_paragraphs": "IFRS 9 simplified approach paragraphs"}
+    },
+    {
+      "topic": "ifrs_for_smes_simplified_impairment",
+      "statement": "The freely available official text of the IFRS for SMEs Accounting Standard, 2025 issued version, states in paragraph 11.21 that at the end of each reporting period an entity shall assess whether there is objective evidence of impairment of any financial assets measured at cost or amortised cost, and that if there is objective evidence of impairment the entity shall recognise an impairment loss in profit or loss immediately. Paragraph 11.22 lists observable data that come to the attention of the holder as objective evidence of impairment. Such financial assets are measured net of any reduction, directly or through the use of an allowance account, for impairment or uncollectability, and paragraph 11.26 permits reversal of a previously recognised impairment loss when the decrease can be related objectively to an event occurring after the impairment was recognised, with the reversal recognised in profit or loss immediately and capped so that the carrying amount does not exceed what it would have been had the impairment not been recognised. IFRS for SMEs is a separate simplified standard and not IFRS 9, so it does not replace the expected credit loss model of IFRS 9. For a small retail project it offers a defensible simplified impairment model with an allowance account, subject to confirming which standard the entity must apply in Egypt, which remains an open point.",
+      "confidence": "provisional",
+      "evidence": [
+        "Read the full free official HTML text of the IFRS for SMEs Accounting Standard 2025 issued version and extracted paragraphs 11.21, 11.22, 11.26 and the allowance account measurement rule directly."
+      ],
+      "source_urls": [
+        "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2025/issued/html-ifrs-for-smes.html",
+        "https://www.ifrs.org/issued-standards/ifrs-for-smes/"
+      ],
+      "publishers": ["ifrs.org"],
+      "metadata": {"use_case": "simplified receivables impairment for a small retail entity", "caveat": "IFRS for SMEs is not IFRS 9", "needs_accountant_review": true}
+    },
+    {
+      "topic": "egypt_ereceipt_regime_and_pos_approval",
+      "statement": "The Egyptian electronic receipt system is a separate regime from the electronic invoice system and has its own mandate decisions published by the Tax Authority: Finance Minister decision 230 of 2022 as amended by decision 38 of 2024, and head of authority decisions 289 of 2022 for stage 1, 345 of 2022 for stage 2, 484 of 2022 for the Sharm El Sheikh area, 588 of 2022, 168 of 2023, 396 of 2023, 498 of 2023, 702 of 2023, 139 of 2024, 186 of 2024, 232 of 2024, 278 of 2024, 279 of 2024, 280 of 2024, 302 of 2024, 396 of 2024, 455 of 2024 for phase 6 wave 2, 123 of 2025 for phase 7, 225 of 2025 for phase 8 wave 1, 281 of 2025 for phase 8 wave 2, and 361 of 2025 for phase 9 wave 1. A taxpayer that wants to issue electronic receipts on a point of sale device must apply to the Tax Authority through the official application form for a point of sale device, giving the tax registration number, the main activity, the number of activities and the number of branches, declaring that it runs an ERP capable of issuing electronic receipts or compliant point of sale devices, and committing to use the device received and to send live receipts from it immediately on receipt. The form cites the unified tax procedures law 207 of 2020 and law 211 of 2020.",
+      "confidence": "provisional",
+      "evidence": [
+        "Fetched the official Tax Authority page for the electronic receipt mandate decisions and extracted the linked decision numbers and PDF links.",
+        "Read the text layer of the official point of sale device application form PDF, which lists the required taxpayer data, the ERP declaration, the commitment to send live receipts, and the cited tax procedures laws."
+      ],
+      "source_urls": [
+        "https://www.eta.gov.eg/ar/content/qrarat-alalzam-baltaml-balaysal-alalktrwny",
+        "https://eta.gov.eg/sites/default/files/2024-09/decision.no_.230.for_.2022.pdf",
+        "https://eta.gov.eg/sites/default/files/2024-09/decision.no_.38.for_.2024.pdf",
+        "https://eta.gov.eg/sites/default/files/2022-06/e-receipt-stage1.pdf",
+        "https://eta.gov.eg/sites/default/files/2024-08/tlb_alhswl_ly_nqtt_by.pdf",
+        "https://eta.gov.eg/sites/default/files/2023-07/ETA_e-receipt_reg.pdf"
+      ],
+      "publishers": ["eta.gov.eg"],
+      "metadata": {"use_case": "scope boundary for the receipt regime in a retail POS project", "outside_current_version": true}
+    },
+    {
+      "topic": "egypt_pos_device_technical_requirements",
+      "statement": "The Tax Authority publishes technical requirements for point of sale devices and maintains a list of approved point of sale vendors. In the official requirements document version 3.2, the cashier point of sale device must support electronic and paper QR code scanning, the security requirement is at least PCI PTS 5.x approval, the printer requirement is at least 25 ips with a 40 mm paper roll and Arabic support, and the required interfaces are USB, LAN and serial. The handheld variant additionally requires micro SDHC support with a micro SD slot and GPS compatibility. The Authority also publishes the documents required to approve a point of sale vendor, the list of approved point of sale vendors with their contact data, a multi vendor monitoring system for point of sale devices, and a guide for checking that the devices are registered. The practical consequence for a retail software project is that a software only point of sale running on a terminal that is not on the approved list does not satisfy the device side of the electronic receipt regime.",
+      "confidence": "provisional",
+      "evidence": [
+        "Extracted the requirements table from the official point of sale technical requirements PDF version 3.2 directly from its text layer.",
+        "Read the approved point of sale vendors statement PDF, which explains that a taxpayer without an electronic system can buy approved point of sale devices."
+      ],
+      "source_urls": [
+        "https://eta.gov.eg/sites/default/files/2023-02/POS-requirements_v3.2.pdf",
+        "https://eta.gov.eg/sites/default/files/2026-09/pos_verified_vendors_contact_data.v29.pdf",
+        "https://eta.gov.eg/sites/default/files/2022-06/pos-docs.pdf",
+        "https://eta.gov.eg/sites/default/files/2023-03/Multi-Vendor-Monitoring-System.pdf",
+        "https://eta.gov.eg/sites/default/files/2023-06/POS-GUIDE.pdf",
+        "https://www.eta.gov.eg/ar/content/e-receipt-services"
+      ],
+      "publishers": ["eta.gov.eg"],
+      "metadata": {"use_case": "POS hardware and vendor constraints for the Egyptian receipt regime", "outside_current_version": true}
+    },
+    {
+      "topic": "egypt_income_tax_inventory_valuation_open_gap",
+      "statement": "The tax side rule for valuing inventory in Egypt is still unverified. The income tax law 91 of 2005 with its amendments is published on the Tax Authority portal, and the same portal cites the unified tax procedures law 207 of 2020 and law 211 of 2020 in the point of sale device application form, but the article that fixes the permitted costing method for tax inventory valuation was not read in this session: the published PDF of the income tax law is a scanned document with no usable text layer, and a visual review of its 71 pages was out of scope. The permitted costing method for tax purposes, weighted average or first in first out, and any income tax treatment of inventory, must be confirmed from the official text and with a certified accountant before implementation. This item is an open research gap and must not be treated as confirmed.",
+      "confidence": "unreviewed",
+      "evidence": [
+        "Downloaded the official income tax law PDF from the Tax Authority portal: 71 pages, 11.5 megabytes, and pdftotext returned 71 characters, which means the document is a scan without a text layer, so the inventory valuation article could not be read mechanically."
+      ],
+      "source_urls": [
+        "https://www.eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl"
+      ],
+      "publishers": [],
+      "metadata": {
+        "status": "open_gap",
+        "next_action": "read the scanned income tax law visually or obtain the printable law text from an official source, then confirm the inventory valuation article with a certified accountant"
+      }
+    }
+  ]
+}

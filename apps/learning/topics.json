@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "updated": "2026-11-19",
+  "license_policy": "مصادر مفتوحة فقط (Wikipedia REST — CC BY-SA). كل عنصر يتسجل بmetadata كاملة: المصدر والرخصة وتاريخ الجلب وconfidence=provisional.",
+  "topics": [
+    {
+      "key": "automation",
+      "label": "الأتمتة والوكلاء",
+      "articles": [
+        {
+          "lang": "en",
+          "title": "Workflow automation"
+        },
+        {
+          "lang": "en",
+          "title": "Robotic process automation"
+        }
+      ],
+      "assigned_agent": "niro",
+      "learning_objective": "n8n وواجهات API وWebhooks وتدفقات الأحداث وتكامل الوكلاء والمراقبة والأمان.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "ai",
+      "label": "الذكاء الاصطناعي",
+      "articles": [
+        {
+          "lang": "ar",
+          "title": "الذكاء الاصطناعي"
+        },
+        {
+          "lang": "en",
+          "title": "Large language model"
+        },
+        {
+          "lang": "en",
+          "title": "AI agent"
+        }
+      ],
+      "assigned_agent": "sira",
+      "learning_objective": "نماذج اللغة الكبيرة، وكلاء الذكاء الاصطناعي، RAG، تقييم النماذج، واختيار السحابي والمحلي داخل BIXO.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "machine_learning",
+      "label": "تعلم الآلة",
+      "articles": [
+        {
+          "lang": "ar",
+          "title": "تعلم الآلة"
+        },
+        {
+          "lang": "en",
+          "title": "Supervised learning"
+        },
+        {
+          "lang": "en",
+          "title": "Reinforcement learning"
+        }
+      ],
+      "assigned_agent": "sira",
+      "learning_objective": "التعلم الخاضع وغير الخاضع للإشراف والتعلم المعزز والتضمينات وقياس جودة النماذج.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "programming",
+      "label": "البرمجة وهندسة البرمجيات",
+      "articles": [
+        {
+          "lang": "en",
+          "title": "Software engineering"
+        },
+        {
+          "lang": "en",
+          "title": "Python (programming language)"
+        },
+        {
+          "lang": "en",
+          "title": "API"
+        }
+      ],
+      "assigned_agent": "bixo",
+      "learning_objective": "Python وFastAPI وReact وPostgreSQL والاختبارات وهندسة البرمجيات ومراجعة الكود والنشر.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "sales",
+      "label": "المبيعات",
+      "articles": [
+        {
+          "lang": "ar",
+          "title": "مبيعات"
+        },
+        {
+          "lang": "en",
+          "title": "Sales process"
+        }
+      ],
+      "assigned_agent": "wavica",
+      "learning_objective": "المبيعات بالجملة وCRM وإدارة العملاء المحتملين والتحويل والتسعير والاحتفاظ بالعملاء.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "marketing",
+      "label": "التسويق",
+      "articles": [
+        {
+          "lang": "ar",
+          "title": "تسويق"
+        },
+        {
+          "lang": "en",
+          "title": "Digital marketing"
+        },
+        {
+          "lang": "en",
+          "title": "Marketing strategy"
+        }
+      ],
+      "assigned_agent": "wavica",
+      "learning_objective": "التسويق الرقمي والإعلانات المدفوعة وصناعة المحتوى وقياس الأداء واكتساب العملاء.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "accounting",
+      "label": "المحاسبة والإدارة المالية",
+      "articles": [
+        {
+          "lang": "ar",
+          "title": "محاسبة"
+        },
+        {
+          "lang": "en",
+          "title": "Accounting"
+        },
+        {
+          "lang": "en",
+          "title": "Financial statement"
+        }
+      ],
+      "assigned_agent": "fino",
+      "learning_objective": "FINO Accounting: دليل الحسابات والقيود المزدوجة والمخزون والفواتير والضرائب والتقارير والتدفقات النقدية.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    },
+    {
+      "key": "trading",
+      "label": "التداول والأسواق",
+      "articles": [
+        {
+          "lang": "en",
+          "title": "Stock market"
+        },
+        {
+          "lang": "en",
+          "title": "Fundamental analysis"
+        },
+        {
+          "lang": "en",
+          "title": "Technical analysis"
+        },
+        {
+          "lang": "ar",
+          "title": "البورصة المصرية"
+        }
+      ],
+      "assigned_agent": "tiro",
+      "learning_objective": "البورصة المصرية والتحليل الفني والأساسي والتكتيكي وإدارة المخاطر والاختبار الورقي.",
+      "learning_track": "advanced_practical_project_based",
+      "governed_by": "basillio"
+    }
+  ]
+}

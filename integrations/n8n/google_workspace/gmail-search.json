@@ -1,0 +1,82 @@
+{
+  "id": "7815f92e-0ab6-42e4-81d9-d287296dc32f",
+  "name": "BIXO — Gmail Search (Owner Read Only)",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bixo-gmail-search",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "3fe1f384-c7ed-4404-a0cb-c77486bf5e83",
+      "name": "Authenticated Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        260,
+        300
+      ],
+      "webhookId": "9a6ba8b0-13d4-4780-b60e-f41f7a9038d7",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "0899f4f783e84ed7",
+          "name": "BIXO Internal Webhook Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": "={{ Math.min(50, Math.max(1, Number($json.body.limit || 10))) }}",
+        "simple": true,
+        "filters": {
+          "q": "={{ String($json.body.query || 'newer_than:7d').slice(0, 500) }}"
+        }
+      },
+      "id": "656632be-c5cd-46fa-b53b-6a09a105dc85",
+      "name": "Gmail Search",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1XL12qDjgmwLzlSc",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Authenticated Webhook": {
+      "main": [
+        [
+          {
+            "node": "Gmail Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveManualExecutions": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "9812b5c4-62ab-45f7-a800-681643e5bdb3",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

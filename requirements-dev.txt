@@ -1,0 +1,17 @@
+-r core/agent-orchestrator/requirements-dev.txt
+
+# Runtime packages imported by the active BIXO orchestrator and unit tests.
+fastapi==0.163.1
+httpx==0.28.1
+langgraph==1.2.22
+langgraph-checkpoint-postgres==3.2.1
+pydantic-settings==2.16.3
+psycopg[binary,pool]==3.3.9
+asyncpg==0.32.0
+py-key-value-aio[postgresql]==0.5.0
+pydantic-ai-slim[openai,mcp,google]==2.68.0
+openai==3.52.0
+agno==3.2.0
+uvicorn[standard]==0.54.0
+playwright==1.65.2
+ruff==0.17.5

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run BIXO self-learning daily at 06:30 Cairo time
+
+[Timer]
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+RandomizedDelaySec=180
+
+[Install]
+WantedBy=timers.target
