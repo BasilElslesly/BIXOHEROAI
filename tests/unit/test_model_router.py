@@ -266,13 +266,13 @@ def test_tokenharbor_free_models_are_added_with_big_context_fallback() -> None:
     )
     general = [name for name, _ in build_model_candidates(settings, domain="general")]
     coding = [name for name, _ in build_model_candidates(settings, domain="coding")]
-    assert "tokenharbor:mimo-v2.6-flash:free" in general
+    assert not any(name.startswith("tokenharbor:") for name in general)
     assert "tokenharbor:deepseek-v4.1-flash:free" in coding
     # Coding puts Token Harbor before OpenRouter; other domains keep OpenRouter first.
     if "openrouter:openrouter/free" in coding:
         assert coding.index("tokenharbor:deepseek-v4.1-flash:free") < coding.index("openrouter:openrouter/free")
     if "openrouter:openrouter/free" in general:
-        assert general.index("openrouter:openrouter/free") < general.index("tokenharbor:mimo-v2.6-flash:free")
+        assert general.index("openrouter:openrouter/free") < next(i for i, name in enumerate(general) if name.startswith("ollama:"))
     # Coding excludes Gemini; general retains the configured Gemini primary.
     assert coding[0] == "tokenharbor:deepseek-v4.1-flash:free"
     assert "gemini-test" not in coding

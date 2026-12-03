@@ -45,3 +45,11 @@ Excluded intentionally: .project personal/project memory, .bixo-backups, backups
 - Current disk: 237 GB filesystem, 112 GB used, 123 GB available. /home/basil/BIXOHEROAI occupies 8.2 GB. Largest paths: models 2.9 GB, apps 1.5 GB, core 1.2 GB, .bixo-lab 1.0 GB, .venv 791 MB, vendor 426 MB. RAM: 16 GB total, approximately 5.9 GB available at the initial snapshot; CPU: Intel i3-9100, 4 cores. No additional disk is currently required.
 - The active orchestrator service configuration sets Gemini 3.5 Flash Lite as primary, OpenRouter enabled, and Gemma 4 E2B as the configured Ollama model. Its fallback list currently references qwen3:8b,qwen3:1.7b, which do not match the installed model names observed in ollama list; this mismatch requires correction before claiming the complete fallback chain works.
 - The currently installed Ollama models are qwen3.5:9b, qwen3-embedding:0.6b, and gemma4:e2b-bixo. The 9B model is not currently loaded in ollama ps; removing it would free disk space, not RAM/CPU while unloaded. It is retained pending evaluation because coding routing currently references it.
+
+## Model routing change (2026-12-03)
+
+- Updated owner/general conversation routing to: Gemini 3.5 Flash Lite -> OpenRouter free candidates -> configured local Ollama model(s). TokenHarbor is now excluded from general chat and reserved for the OpenCode/coding route, preserving the intended separation.
+- Set OpenRouter free preference to true in the active user service override and provider environment file. The OpenRouter free-model daily quota is currently exhausted (HTTP 429); the route is configured but cannot be claimed live-available until quota resets or the account is funded.
+- Corrected the active local fallback list to empty because the previous names qwen3:8b and qwen3:1.7b were not installed. Gemma 4 E2B remains the configured local conversation model. Qwen3.5 9B remains installed but is not loaded in memory.
+- Targeted routing tests: 27 passed, 13 warnings.
+- Orchestrator restarted successfully; health endpoint returned status=ok, auth=enforced, Content Guard active.

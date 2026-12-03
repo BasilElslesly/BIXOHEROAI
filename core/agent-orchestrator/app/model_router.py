@@ -239,7 +239,9 @@ def build_model_candidates(
     else:
         # Google/Gemini may remain the primary for general domains only.
         assert primary is not None
-        candidates = [primary, *openrouter, *tokenharbor, local_primary, *local_fallbacks, *deepseek]
+        # Owner/general chat policy: Gemini -> OpenRouter -> local models.
+        # TokenHarbor is intentionally reserved for the OpenCode/coding chain.
+        candidates = [primary, *openrouter, local_primary, *local_fallbacks, *deepseek]
 
     if domain != "coding":
         gemini_chat = _gemini_chat_candidate(settings)

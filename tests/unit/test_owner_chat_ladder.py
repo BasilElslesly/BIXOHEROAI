@@ -65,3 +65,10 @@ def test_no_gemini_without_key():
 def test_flag_can_disable_gemini_first():
     names = _names(_settings(gemini_chat_primary=False), "general")
     assert not any(n.startswith("google:") for n in names)
+
+
+def test_tokenharbor_is_reserved_for_coding_chain():
+    general = _names(_settings(tokenharbor_enabled=True, tokenharbor_api_key="th-key"), "general")
+    coding = _names(_settings(tokenharbor_enabled=True, tokenharbor_api_key="th-key"), "coding")
+    assert not any(n.startswith("tokenharbor:") for n in general)
+    assert any(n.startswith("tokenharbor:") for n in coding)
